@@ -1,0 +1,939 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,array}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{maintheorem}{Main Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RP}{\mathbb{R}\mathrm{P}}
+\newcommand{\CP}{\mathbb{C}\mathrm{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cess}{c_{\mathrm{ess}}}
+\newcommand{\NT}{c_{T}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\file}[1]{\textup{\texttt{#1}}}
+\newcommand{\tc}[1]{\textup{tc:#1}}
+\newcommand{\mv}[1]{\textup{(#1)}}
+\newcommand{\word}[1]{\texttt{#1}}
+\DeclareMathOperator{\Pic}{Pic}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\subh}[1]{\par\medskip\noindent\textbf{#1}\quad}
+
+\title[Fifty-five chambers of maximal primitive septics]{Fifty-five rigid isotopy chambers of maximal real plane septics\\ with primitive patchwork representatives}
+\author{Brennan Williams}
+\date{\today}
+
+\emergencystretch=3em
+\raggedbottom
+\setlength{\textfloatsep}{12pt plus 2pt minus 4pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\begin{document}
+
+\begin{abstract}
+Exactly $55$ chambers of the complement of the discriminant in $\RP^{35}$ contain a regular primitive maximal real plane septic patchwork. The upper bound combines a census of $24{,}907$ orbits of signed triangulations with patchworking moves and three rigid isotopies constructed using real rational maps. The lower bound uses three rigid isotopy invariants: sign conditions from evaluating quartics at the ovals, a $\Z/3$ residue of nine points on a separating cubic, and a winding number modulo $4$ in one complex half of the curve.
+\end{abstract}
+
+\maketitle
+
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+A real plane septic is a nonzero real homogeneous form of degree $7$ in $X,Y,Z$, up to a nonzero scalar; these form $\RP^{35}$. Two septics are \emph{rigidly isotopic} if they are joined by a path of septics that are nonsingular over $\C$; the equivalence classes are the \emph{chambers}, i.e.\ the connected components of $\RP^{35}\setminus\Delta$, where $\Delta$ is the discriminant hypersurface. A nonsingular septic is \emph{maximal} if its real locus has $16$ components (one pseudoline $J$ and $15$ ovals), the Harnack bound for genus $15$.
+
+Viro's patchworking \cite{Viro} produces maximal septics from signed regular unimodular triangulations of the degree $7$ triangle (\emph{primitive patchworks}, or $T$-curves). Every nonempty real scheme of degree at most $7$, in particular each of the $121$ real schemes of septics, is realized by such a $T$-curve \cite{GJKetal}. Section~\ref{sec:census} introduces an \emph{essential census}: a finite list of $24{,}907$ orbits of twisted-edge sets, built from \emph{essential cuts} (Section~\ref{sec:census}). Let $\NT$ be the number of chambers containing a regular primitive maximal patchwork, and $\cess\le\NT$ the number of chambers containing a primitive patchwork whose twisted set belongs to the essential census.
+
+\begin{maintheorem}
+Exactly $55$ chambers of $\RP^{35}\setminus\Delta$ contain a member of the essential census. The chambers containing a regular primitive maximal septic patchwork are the same chambers. Thus
+\[
+\NT=\cess=55 .
+\]
+\end{maintheorem}
+
+The proof is organized as a sequence of upper and lower bounds:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Section & Argument & Consequence\\
+\midrule
+\ref{sec:census} & Census, patchwork moves, two-cell excursions, coverage & $\NT=\cess\le 58$\\
+\ref{sec:merge1}, \ref{sec:merge2} & Two rational-map deformations (degrees $10$ and $30$) & $\cess\le 56$\\
+\ref{sec:merge3} & Crossing a marked pole of order four & $\cess\le 55$\\
+\ref{sec:lower51} & Quartic cofactors, six ordered ovals, cyclic quartets & $\cess\ge 51$\\
+\ref{sec:lower53} & Nine points on a separating cubic, a $\Z/3$ residue & $\cess\ge 53$\\
+\ref{sec:lower55} & Relative winding modulo $4$ about the inner oval & $\cess\ge 55$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}\label{rem:coverage}
+The theorem counts ambient chambers represented by regular primitive maximal patchworks. The complex scheme $J\sqcup3^+\sqcup2^-\sqcup1^+\langle4^+\sqcup5^-\rangle$ with a jump is realized by Orevkov \cite[Thm.~2, $k=4$]{OrevkovM}. Fiedler constructs the same complex scheme without a jump \cite[Thm.~6]{Fiedler}. As mentioned in \cite[\S7, Table~4]{Williams}, this complex scheme and $J\sqcup1^+\sqcup1^+\langle6^+\sqcup7^-\rangle$ are unattainable by primitive patchworking. Therefore the chamber count in this paper misses some portion of the complete maximal septic chamber census.
+\end{remark}
+
+\subsection*{Conventions}
+We write $Q=\{(i,j)\in\R^2:i,j\ge0,\ i+j\le7\}$ and $\mathcal A=Q\cap\Z^2$ ($36$ points). A real septic is $F=\sum_{p\in\mathcal A}u_p\,X^iY^jZ^{7-i-j}$, $p=(i,j)$, with coefficient vector $(u_p)\in\RP^{35}$. A lattice point $(i,j)$ is abbreviated $ij$, and $ij$--$kl$ denotes the segment between two lattice points; the \emph{parity} of a lattice point is its class in $(\Z/2)^2$. Orbit numbers refer to the census enumeration of Proposition~\ref{prop:enum}, counted from zero, and a \emph{group of size $n$} is a component of the connection graph of Section~\ref{sec:census} with $n$ orbits. For orbits $i,j$ we write $i\sim j$ if realizations of $i$ and $j$ lie in the same chamber. Groups with the same coarse label (real scheme and the signed data of the census) form a \emph{signature class}; $\tc{k}$ denotes the class with index $k$ in the Signature column of Appendix~\ref{app:reps}.
+
+\section*{Acknowledgements}
+I thank Oleg Viro and Stepan Orevkov for useful discussions.
+
+\section*{AI Disclosure}
+Anthropic's Opus 5.5 and OpenAI's Sol 6.2 and Astra 6.3 were used as copilot tools. Opus 5.5 played a major role in helping obtain the upper bound $58$ on $\cess$. Sol 6.2 played a helpful role with writing code efficiently. Both Sol 6.2 and Astra 6.3 helped verify correctness of the exact count of $55$. The author takes full responsibility for the validity of the content.
+
+\section{Patchworking preliminaries}\label{sec:prelim}
+%======================================================================
+
+\subsection{Signed triangulations and twisted edges}
+A \emph{primitive state} is a regular unimodular triangulation $\mathcal T$ of $Q$ together with signs $\sigma_a\in\{\pm1\}$, $a\in\mathcal A$. For a height function $h$ in the open regular cone of $\mathcal T$ and small $t>0$, the septic with coefficients $\sigma_a t^{h(a)}$ has the real topology predicted by Viro's theorem \cite{Viro}.
+
+On each triangle the three signs extend uniquely to a function on the four classes of $(\Z/2)^2$ whose product is $-1$; this is the triangle's \emph{sign pattern}. An interior edge $ab$ with opposite vertices $c,d$ is \emph{twisted} if the two adjacent sign patterns differ; equivalently, if $\sigma_c\neq\sigma_d$ when $c\equiv d \pmod 2$, and if $\sigma_a\sigma_b\sigma_c\sigma_d=1$ otherwise. Let $T$ be the set of twisted edges. A \emph{chord} joins two boundary points of $Q$; a \emph{spoke} joins an interior point to a boundary point.
+
+The \emph{direction class} of an edge is its edge vector mod $2$, a nonzero $v\in(\Z/2)^2$. Across a twisted edge of class $v$ the two sign patterns differ by the function that is $+1$ on the classes of the endpoints and $-1$ on the other two; up to sign this is $\chi_v$, the nontrivial character that takes value $+1$ on $v$. Around an interior point the product of these multipliers is trivial, and since $\chi_1\chi_2\chi_3=1$ with any two independent, the counts $n_v$ of twisted spokes in each class are congruent mod $2$. Their sum is even by the criterion, so each is even.
+\begin{proposition}[Maximality criterion; Haas {\cite[Thm.~4.6]{BBR}}]\label{prop:max}
+A primitive state gives a maximal curve if and only if every twisted edge is a chord or a spoke, and at every interior lattice point the number of incident twisted spokes is even. In that case, at every interior lattice point and for each nonzero $v\in(\Z/2)^2$, the number of incident twisted spokes whose edge vector is $\equiv v \pmod 2$ (spokes of direction class $v$) is even.
+\end{proposition}
+
+\begin{proof}
+For a primitive state the tropical curve of \cite[\S4]{BBR} is the graph $\Gamma$ dual to $\mathcal T$; its bounded edges are dual to interior edges of $\mathcal T$, $H_1(\Gamma;\Z/2)$ is generated by the loops around the $15$ interior lattice points, and the twist set of \cite{BBR} is dual to $T$. Removing the dual of an edge $e$ disconnects $\Gamma$ if and only if $e$ is a chord, and removing the duals of two non-chords $e,e'$ disconnects it if and only if $e\cup e'$ is a path between boundary points through one interior point, i.e.\ two spokes with a common apex. So the maximality of the twist set in \cite[\S4]{BBR} (each cycle contains an even number of its edges, and each of its edges is a bridge or forms a two-edge cut with another) is exactly the stated condition, and \cite[Thm.~4.6]{BBR} gives the equivalence. (Equivalently, Haas' ribbon surface is homeomorphic to the quotient of the complex curve by conjugation \cite[\S3.3, Thm.~3.6]{Parenti}.)
+
+For the direction classes: across a twisted edge in class $v$ the two sign patterns differ by the multiplier that is $+1$ on the classes of the endpoints and $-1$ on the other two, whose linear part is the nonzero character annihilating $v$. The product of the multipliers around an interior point is trivial, so the three counts are congruent mod $2$, and their sum is even. Conversely, for chords and spokes with these even counts, multipliers propagated from one triangle pair off at each interior point; these loops generate the cycles of $\Gamma$, so one obtains a consistent sign distribution (this is the twist-admissibility of \cite[Def.~4.1]{BBR}).
+\end{proof}
+
+\subsection{Discriminants and walls}
+Write $D_{\mathcal A}$ for the projective discriminant and $E_{\mathcal A}$ for the principal $\mathcal A$-determinant. We use from \cite[Ch.~10, \S1]{GKZ}: the factorization of $E_{\mathcal A}$ by face discriminants, the secondary polytope, and the factorization of initial forms for a coherent subdivision (minimum weight convention). In particular $D_{\mathcal A}$ divides $E_{\mathcal A}$, as do the side discriminants and corner coefficients. At a regular triangulation the initial monomial of $E_{\mathcal A}$ has exponent of $u_a$ equal to the total normalized area of the triangles containing $a$. A regular triangulation is induced by a height function $h$, affine on each triangle. For an interior edge $pq$ with adjacent triangles $pqc$ and $pqd$, the \emph{fold} of $h$ along $pq$ is $h(d)-\ell(d)$, where $\ell$ is the affine function agreeing with $h$ at $p,q,c$. It measures how sharply the graph of $h$ bends upward along $pq$. The fold is \emph{strict} if it is positive.
+
+A \emph{circuit} is a minimal affinely dependent subset $C\subset\mathcal A$; its affine dependence is unique up to scale, and $\operatorname{conv}C$ has exactly two triangulations with vertices in $C$. A wall of the secondary fan (a \emph{circuit wall}) separates two regular triangulations that differ by replacing one triangulation of a circuit by the other, a \emph{circuit flip}. On such a wall the initial form of $E_{\mathcal A}$ is a monomial times a power of the circuit discriminant \cite[Ch.~10]{GKZ}. For a unimodular parallelogram with diagonals $\{a,b\}$ and $\{c,d\}$ the flip exchanges the diagonals and the factor is $u_au_b-u_cu_d$. For a segment $cd$ with interior midpoint $x$, where the triangles on each side of $cd$ have apex at lattice distance one, it is $(u_x^2-4u_cu_d)^2$.
+
+\begin{lemma}[Uniform small scales]\label{lem:uniform}
+Let $h_s$, $s\in[0,1]$, be a compact path of heights such that at every $s$ some initial form of $D_{\mathcal A}$ (or $E_{\mathcal A}$) has all its terms of one sign on the fixed coefficient orthant. Then there is $t_0>0$ such that the coefficients $u_a=\sigma_at^{h_s(a)}$ avoid the discriminant for all $s$ and $0<t<t_0$. The same holds if a coefficient $u_x$ omitted by the unique initial monomial of $D_{\mathcal A}$ moves through zero with $|u_x|\le t^{h_s(x)}$.
+\end{lemma}
+
+\begin{proof}
+Write $D_{\mathcal A}=\sum_m c_m u^m$, a finite sum over exponent vectors $m=(m_a)_{a\in\mathcal A}$, with $u^m=\prod_a u_a^{m_a}$. Under $u_a=\sigma_at^{h(a)}$ the term $c_mu^m$ becomes $\pm c_m t^{\langle h,m\rangle}$, where $\langle h,m\rangle=\sum_a h(a)m_a$ is its \emph{weight}; the terms of minimal weight form the initial form. Fix $s_0\in[0,1]$ and let $F$ be the face of the Newton polytope of $D_{\mathcal A}$ on which $\langle h_{s_0},\cdot\rangle$ is minimal. Since the weights are linear in $h$, there are a neighbourhood $U$ of $h_{s_0}$ and $\delta>0$ such that for $h\in U$ the minimal weight $w(h)$ is attained on a subface of $F$ and every term off $F$ has weight at least $w(h)+\delta$. The terms on $F$ have one sign, so their sum has modulus at least $c\,t^{w(h)}$ with $c=\min_m|c_m|>0$, while the remaining terms are $O(t^{w(h)+\delta})$ uniformly on $U$; hence $D_{\mathcal A}\neq0$ for $0<t<t_U$. If the unique initial monomial omits $u_x$ and $|u_x|\le t^{h(x)}$, every term containing $u_x$ lies off $F$ and, as $|u_x|\le t^{h(x)}$, is still bounded by $t$ to its weight; so the same estimate holds whatever the value of $u_x$. Cover the path by finitely many such $U$ and let $t_0$ be the least $t_U$. The same argument applies to $E_{\mathcal A}$.
+\end{proof}
+
+\begin{proposition}[Equal twist sets]\label{prop:equaltwist}
+Two primitive states with the same twisted set $T$ (on possibly different triangulations) are rigidly isotopic for small $t$. Moreover, a curve and its image under any permutation of the coordinates $X,Y,Z$ lie in the same chamber.
+\end{proposition}
+
+\begin{proof}
+Heights for which every point is a lower vertex form an open convex set; requiring each lifted segment of $T$ to be a lower edge adds further convex conditions, and the open cones of both triangulations lie inside the resulting region. Join them by a generic path in it. Every triangulation along the path contains $T$ and uses all points. Each wall flips the diagonal of a unimodular parallelogram whose old diagonal is untwisted, so the four signs have product $-1$, the same pattern serves both diagonals, and the binomial initial form has no cancellation. Lemma~\ref{lem:uniform} realizes the path. 
+
+It remains to compare sign choices on a fixed triangulation. The pattern on one triangle together with $T$ determines the pattern on every triangle, since adjacent patterns agree across untwisted edges and differ by the edge multiplier across twisted ones. Hence $T$ determines the signs up to a common sign and a character of $(\Z/2)^2$, that is, up to $(X,Y,Z)\mapsto(\pm X,\pm Y,Z)$ and multiplying the polynomial by $-1$. These give projectively equivalent curves, which lie in one chamber since $\mathrm{PGL}_3(\R)$ is connected. For the same reason a curve and its image under a permutation of $X,Y,Z$ lie in one chamber.
+\end{proof}
+
+\subsection{Three sign moves}\label{sec:moves}
+Each move in this subsection changes a single sign $\sigma_x$ without leaving the chamber. The three moves are named after the position of $x$ in $Q$: a corner of $Q$, a lattice point in the relative interior of a side (boundary), or an interior lattice point. In each case we first move the heights, across at most one wall whose initial form has no cancellation, until the initial monomial of $D_{\mathcal A}$ omits $u_x$; then $u_x$ passes through zero, and we return to the original heights. By Lemma~\ref{lem:uniform} the whole path is a rigid isotopy for small $t$.
+\begin{enumerate}
+\item[(C)] \emph{Corner.} Flip the sign at a corner $x$ of $Q$ when $x$ lies in exactly one triangle. The initial monomial of $E_{\mathcal A}$ has exponent one at $u_x$, accounted for by the corner factor, so the initial monomial of $D_{\mathcal A}$ omits $u_x$, and $u_x$ passes through zero at the original heights.
+\item[(B)] \emph{Boundary.} Flip a boundary sign at a vertex $x$ with exactly three neighbors, two of them the adjacent side vertices $p,q$. Raise $h(x)$ past the interpolated edge height; the wall replaces the two triangles of the star by the area-two triangle over $pq$. On the wall the initial form of $E_{\mathcal A}$ has segment Newton polytope of lattice length one (the area vectors differ by $2e_x-e_p-e_q$), and the side-discriminant factor accounts for it via the binary quadratic at the midpoint; so the initial form of $D_{\mathcal A}$ is a monomial. Past the wall the initial monomial of $D_{\mathcal A}$ omits $u_x$, so $u_x$ passes through zero there, after which $h(x)$ is lowered back through the same wall.
+\item[(I)] \emph{Interior.} Flip at an interior vertex $x$ of degree four that is the midpoint of neighbors $c,d$ with opposite signs, by raising $h(x)$ until $x$ disappears on $cd$. Let $p,q$ be the other two neighbors of $x$. Both triangles $cdp$ and $cdq$ have lattice height one over $cd$; on their wall the two terms of $u_x^2-4u_cu_d$ have the same sign. Past the wall the initial monomial of $D_{\mathcal A}$ omits $u_x$, so $u_x$ passes through zero there, after which $h(x)$ is lowered back through the same wall.
+\end{enumerate}
+For (I) the midpoint wall must be met first. In all uses below, with $x=(0,0)$ and $c,d=(\pm1,0)$, the remaining neighbors are $(k,1),(l,-1)$ with $k+l$ even if there is only one midpoint pair; their joining segment meets the open diagonal $cd$ only if $k+l=0$, which is a second midpoint pair. Raising $x$ only increases exterior folds of its star, so with one midpoint pair the first wall is the stated one. In Section~\ref{sec:census} these moves are applied by computer \cite{repo}; for each application the code verifies the hypotheses above (the corner lies in one triangle, the boundary vertex has degree three, the interior vertex has degree four and is a midpoint of oppositely signed neighbors). In the two-midpoint case of (I) it also verifies that the mean height of $c,d$ is at most that of the other pair, lowering $c$ or $d$ slightly in a tie (\file{audit\_stage1e\_midpoint\_walls.py}). The local reduction of Section~\ref{sec:coverage} uses only the single-midpoint case.
+
+\subsection{A uniform nonsingularity estimate}
+
+\begin{lemma}[Gap estimate]\label{lem:gap}
+Let $F=\sum_{a\in\mathcal A}u_ax^a$ with all $u_a\neq0$, and put $\nu(a)=-\log_2|u_a|$. Suppose the lower hull of $\{(a,\nu(a))\}$ induces a unimodular triangulation of $Q$. For a triangle $\Delta$ with supporting affine function $\ell_\Delta$, call $\nu(a)-\ell_\Delta(a)$ the \emph{gap} of $\Delta$ at $a$; a gap of $g$ means $|u_a|$ is $2^{g}$ times smaller than the affine interpolation from the vertices of $\Delta$ predicts. If for every $\Delta$ the gap at each lattice point that is not a vertex of $\Delta$ is at least $44$, then $F$ is nonsingular over $\C$.
+\end{lemma}
+
+\begin{proof}
+Let $z\in(\C^*)^2$ and let $m_a=u_az^a$ be the value of the $a$-th term at $z$, with $M=\max_a|m_a|$; on a coordinate line use the corresponding face (the coordinate vertices are off the curve). Put $\mu(a)=-\log_2|m_a|\ge-\log_2M$. Since $\mu$ differs from $\nu$ by an affine function of $a$, it induces the same triangulation with the same gaps. Call $a$ \emph{large} if $|m_a|>2^{-11}M$, that is, $\mu(a)<-\log_2M+11$.
+
+Let $S$ be a set of at most four large points, $b$ its barycenter, and $\Delta$ a triangle containing $b$. Then $\ell_\Delta(b)\ge-\log_2M$, and since $\mu\ge\ell_\Delta$ with excess at least $44$ off the vertices of $\Delta$, if some point of $S$ is not a vertex of $\Delta$ the mean of $\mu$ over $S$ is at least $-\log_2M+44/4$, so some point of $S$ is not large. Hence any four large points are vertices of one triangle, so there are at most three, and they are vertices of a single triangle $\Delta$.
+
+If $z$ is a singular point, the equation and the two logarithmic derivatives give $\sum_aL(a)m_a=0$ for every affine $L$. Choose $a_0$ with $|m_{a_0}|=M$; it is large, hence a vertex of $\Delta$. Take $L$ the barycentric coordinate of $\Delta$ at $a_0$: $L(a_0)=1$, $L=0$ at the other two vertices, and $|L|\le49$ on $\mathcal A$ by unimodularity. The remaining at most $33$ points are not large, so they contribute at most $33\cdot49\cdot2^{-11}M<M$ to $\sum_aL(a)m_a$, while $a_0$ contributes $M$, a contradiction. On a coordinate edge use one logarithmic derivative.
+\end{proof}
+
+In the applications the heights $h_a$ are integers with gaps $\ge1$ and $c_a=\pm r^{h_a}$, $r=2^{-48}$ (gaps $\ge48$), or integers with gaps $\ge63$ and $c_a=\pm t^{h_a}$, $0<t\le 1/2$. Adding nonnegative multiples of convex functions that are affine on each triangle only increases gaps, so whole intervals of parameters are nonsingular. The same estimate applies to a restricted support with a unimodular lower triangulation of its convex hull. In the torus the proof uses its supporting triangles. On a coordinate line, after removing any common monomial factor, apply the argument to the consecutive primitive segments of the restricted support with one logarithmic derivative. These tests apply away from any prescribed omitted coordinate vertex. They also apply in the affine corner coordinates of Section~\ref{sec:merge3}: the change $(i,j)\mapsto(i,7-i-j)$ is integral affine unimodular and preserves the determinant bound $49$.
+
+%======================================================================
+\section{The essential census and the bound 58}\label{sec:census}
+%======================================================================
+
+\subsection{Cuts and the census}
+A \emph{cut} is a primitive chord not contained in a side of $Q$, or a pair of primitive spokes from a common interior apex to two boundary points of the same parity. A cut has two sides in $Q$; it is \emph{essential} if each side contains at least four interior lattice points strictly away from the cut. Two cuts are \emph{compatible} if their segments meet only at common endpoints or coincide; interleaved cuts at a common apex may be compatible. The \emph{essential census} consists of the symmetric differences of compatible families of essential cuts; its \emph{orbits} are its classes under the six permutations of coordinates. The realizations described below and Proposition~\ref{prop:max} give a maximal primitive state for each orbit.
+
+\begin{proposition}[Enumeration]\label{prop:enum}
+Among the primitive lattice segments in $Q$ there are $222$ essential cuts. They form $1{,}209{,}694$ compatible families, whose symmetric differences give $148{,}840$ distinct sets of segments, in $24{,}907$ orbits under coordinate permutations.
+\end{proposition}
+
+For each orbit \file{tcurve\_connections.json} gives a primitive realization; the code verifies triangles, integer supporting heights, twists, and maximality. The \emph{connection graph} has the orbits as vertices and as edges the moves (C), (B), (I) on one triangulation together with changes of triangulation at fixed twist set (Proposition~\ref{prop:equaltwist}); each edge is a rigid isotopy. \file{tcurve\_connections.json} records $24{,}845$ such edges forming a spanning forest of the connection graph, each joining two previously separate components; hence the graph has $24{,}907-24{,}845=62$ components.
+
+\subsection{Non-primitive paths and the bound 58}
+We now allow regular states that omit lattice points (zero coefficients). In an open regular cone the fixed-support principal determinant has a unique leading monomial, so the curves are smooth including on coordinate strata, and small coefficients at unused points may be added or removed. An \emph{excursion} is a path that removes the coefficient at one lattice point, crosses some circuit walls among states omitting that point, and inserts a coefficient there again. It is a rigid isotopy provided the curve stays smooth, and smoothness can fail only at two kinds of steps: crossing a circuit wall, and inserting or removing the coefficient on an edge. The following two rules give sign conditions under which each step is safe (no real singular point in $(\R^*)^2$ appears during the step, for all sufficiently small $t$); the coordinate-side subdivisions are unchanged. The real-to-complex argument below then gives paths avoiding $D_{\mathcal A}$. Every step of every excursion in \file{tcurve\_excursions.json} is verified against them.
+
+\emph{Circuit rule.} At a generic circuit wall, the active signed coefficients can produce a real torus singularity only if their signs, after the character determined by the real quadrant, agree with the sign pattern of the primitive affine dependence up to a common sign. Indeed, let $C$ be the circuit, $\lambda$ its primitive affine dependence ($\sum\lambda_a=0$, $\sum\lambda_a a=0$), $f=\sum_{a\in C}u_az^a$ the circuit form, and $m_a=u_az^a$ ($a\in C$) the monomial values at $z\in(\C^*)^2$. Since $z_1z_2\neq0$, $z$ is singular iff $f=z_1\partial_1f=z_2\partial_2f=0$. As $z_i\partial_i(z^a)=a_iz^a$, these three equations read $\sum_am_a=0$ and $\sum_am_a\,a=0$; that is, $(m_a)$ is an affine dependence among the points of $C$. A circuit has a unique dependence up to scale, so $m=c\lambda$ for some $c\neq0$. At a real torus point $\sgn m_a=\sigma_a\chi(a)$, where $\chi$ is the character of the quadrant of $z$, so $\sigma_a\chi(a)=\pm\sgn\lambda_a$ for all $a$. For small $t$, any singular sequence, divided by its largest term, yields in the limit a nonzero affine dependence among terms in one cell; in a four-point circuit it must be the whole circuit, and all other cells are simplices.
+
+\emph{Two-cell rule.} Let $w$ be the unused point and $pq$ the edge of the unsubdivided triangulation containing it in its interior, with $w=p+\alpha e$, $q=w+\beta e$, where $e$ is primitive and $\alpha,\beta>0$. Let $a=p+\xi_ae+v$ and $b=p+\xi_be-v$ be the vertices opposite $pq$, at lattice distance one on either side, where $v$ completes $e$ to an oriented basis. The coefficient of $w$ moves from $0$ to $\sigma_wt^{\ell(w)-\epsilon}$, where $\ell$ interpolates the edge heights, all other coefficients fixed; this joins the unsubdivided and subdivided triangulations. A singularity can localize only at the three collinear monomials (each adjacent cell has one off-edge vertex). With $s=\sgn(z^e)$ at a real torus point the collinear dependence forces $s^\alpha=-\sigma_p\sigma_w$ and $s^\beta=-\sigma_w\sigma_q$. Transversely, when $p$, $w$, and $q$ are comparable to the largest term, the other monomials on the side of $a$ are smaller than $m_a$ by a uniform power of $t$: the supporting plane of $pqa$ has positive gaps at the other old points, and after subtracting it the adjusted heights of $p$ and $q$ differ by $o(1)$ while that of $a$ is at least their minimum up to $o(1)$, so points at lattice distance $\ge1$ off the line have adjusted height at least that of $a$ plus half the minimal gap. Likewise on the side of $b$. The transverse derivative is therefore $m_a-m_b+o(|m_a|+|m_b|)$, whose vanishing forces $\sigma_a\sigma_bs^{\xi_a+\xi_b}=1$. For each excursion in \file{tcurve\_excursions.json}, the computation shows that no $s\in\{\pm1\}$ satisfies all three sign conditions.
+
+\emph{From real to complex regularity.} Curves with a singular point at a nonreal point form a semialgebraic set of real dimension at most $33$: for fixed nonreal $z$ the first jets at $z$ and $\bar z$ impose six independent real conditions (they can be interpolated independently by $\ell^2\cdot(\text{quintics})$ with $\ell$ a linear form through the other point), and $z$ contributes at most four real dimensions. This set is relatively closed in the open set of curves without real singular points. A path in that open set with nonsingular ends can therefore be perturbed, keeping its ends, to miss it. Hence the real sign tests above give rigid isotopies.
+
+\emph{Merging components.} Orbits are numbered $0,\dots,24906$ in the order of the enumeration of Proposition~\ref{prop:enum}. By Proposition~\ref{prop:equaltwist} and the moves of Section~\ref{sec:moves}, all orbits in one component of the connection graph lie in one chamber, so the $62$ components give at most $62$ chambers. An excursion from a realization of orbit $i$ to one of orbit $j$ shows that the components of $i$ and $j$ lie in the same chamber; the particular orbits are simply those for which a short excursion was found.
+
+\begin{proposition}[The bound 58]
+There are four excursions, joining the orbits
+\[
+22741\sim18456,\quad 18450\sim19604,\quad 22763\sim18501,\quad 18496\sim20167.
+\]
+The two orbits of each pair lie in different components of the connection graph, and each pair still joins distinct components after all earlier pairs in the displayed order have been merged. Hence at most $62-4=58$ chambers remain, and $\cess\le58$.
+\end{proposition}
+
+\subsection{Coverage: $\NT=\cess$}\label{sec:coverage}
+Start with any maximal primitive state. Pairing its twisted spokes at each interior point within each parity class (Proposition~\ref{prop:max}) decomposes $T$ into compatible cuts without common segments. A nonessential cut has a unique small side with at most three strictly interior points; we write $\Omega$ for the closed small side and call the cut's segments its \emph{seam}: a segment $ab$ for a chord, and a path $awb$ for a V-cut with apex $w$, \emph{bent} at $w$ unless the two spokes are collinear. A V-cut is \emph{convex} or \emph{reflex} according as $\Omega$ is convex or not. There are $468$ nonessential cuts; six are coordinate images of the \emph{exceptional} cut with apex $12$ and endpoints $43$, $25$, whose small side has three interior points.
+
+\emph{Choice of cut.} Among nonessential nonexceptional cuts choose one whose closed small side $\Omega$ is minimal. Another cut with a segment in $\Omega$ not through the apex lies in $\Omega$ (it cannot cross), so its inner side lies strictly inside $\Omega$; it is nonessential, and it is not exceptional (its three interior points and apex would give four interior points inside $\Omega$), contradicting minimality. So the only further twisted segments in $\Omega$ are spokes from the original apex; there are none for a chord.
+
+\emph{Retriangulating $\Omega$.} Let $h$ be the current convex height. If $\Omega$ is convex with seam $awb$ bent at $w$, let $\eta$ interpolate $h$ at $a,w,b$, and add to $\eta$ a small positive multiple of the proposed convex lift on $\Omega$ minus its affine interpolant at the same vertices; across $wa$ the outside plane is strictly below $\eta$ at $b$, and symmetrically, so folds stay strict. Along a straight seam use an affine correction and rescaling to match seam heights (at most one interior breakpoint, where both lifts bend), then add $\lambda\max(0,\ell)$ for large $\lambda>0$, where $\ell$ is an affine function vanishing on the seam and positive on the interior of $\Omega$. For the reflex small sides used, $\Omega$ consists of triangles $(w,a,C)$, $(w,C,b)$ sharing a primitive segment $wC$ to a corner $C$; interpolate the seam heights, give $C$ a large height, and add small positive multiples of the verified lifts on the two halves after subtracting their affine vertex interpolants. Those corrections vanish on the seam and the common segment $wC$; the fold along $wC$ is strict since $b$ has negative $C$-coordinate in $(w,a,C)$. In all cases the outside and the new small side form one regular triangulation.
+
+\begin{proposition}[Local reduction]\label{prop:localred}
+For each of the $462$ nonexceptional small cuts and every subset of extra spokes at its apex ($16{,}965$ configurations: $63$ chords, $345$ convex and $54$ reflex V-cuts), a new triangulation of $\Omega$ and a sequence of moves \textup{(C)}, \textup{(B)}, \textup{(I)} ($23{,}436$ in total), away from the seam vertices, strictly reduce the number of twisted segments in $\Omega$ without changing any outside.
+\end{proposition}
+
+\begin{proof}
+The file \file{local\_reductions.json} \cite{repo} supplies a sequence of local triangulations and sign moves for each input. At each step the new triangulation contains the current twisted segments in $\Omega$. The preceding gluing construction keeps the exterior fixed, so Proposition~\ref{prop:equaltwist} realizes the retriangulation. The code verifies strict regularity on each convex region, all sign-move hypotheses, the coverage of initial configurations, and the strict decrease in the final number of twisted segments. The moves act at vertices off the seam, so every affected edge lies in $\Omega$, including possible edges on the seam.
+\end{proof}
+
+\begin{theorem}[Coverage]\label{thm:coverage}
+$\NT=\cess$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:localred} and induction on the number of twisted segments, every maximal primitive state reaches one whose decomposition has only essential cuts and possibly exceptional images. The latter terminal sets ($19{,}440$ sets in $3{,}240$ orbits, $264$ already in the census) are adjoined in \file{tcurve\_connections\_all.json} ($27{,}883$ orbits), whose chains put every terminal orbit in a component meeting the census. Since every census orbit is realized by a maximal primitive state, the two counts agree.
+\end{proof}
+
+%======================================================================
+\section{Real rational maps and their nets}\label{sec:nets}
+%======================================================================
+ 
+\subsection{Nets}
+Let $R\colon\CP^1\to\CP^1$ be a real rational map of degree $d$ whose critical values are real; $\RP^1$ divides each copy of $\CP^1$ into two open hemispheres. The \emph{net} is $R^{-1}(\RP^1)$ in the closed upper hemisphere of the source, with vertices at all preimages of $0$, $1$ and $\infty$ and at the remaining critical points in the upper hemisphere or on its boundary. At our endpoints all these vertices are real. Interior vertices over $1$ or $\infty$ will occur during the deformations. Each edge carries the target interval $I_0=(-\infty,0)$, $I_1=(0,1)$ or $I_2=(1,\infty)$ containing its image, and is oriented in the direction in which $R$ increases. With these colors and orientations the net is the trichotomic graph $\Gamma(R)$ of Degtyarev--Itenberg--Kharlamov \cite[\S5.1]{DIK} on the disc $\CP^1/\text{conj}$, the real rational graph of Bertrand--Brugall\'e \cite[Def.~7.1]{BB}, and the real dessin of Orevkov \cite{Orevkov} and Degtyarev \cite{Degtyarev} (compare the invariant of \cite{NSV}); in the language of Eremenko--Gabrielov \cite{EG} it is the net of $R$.
+ 
+Near a real vertex of local degree $m$, $R^{-1}(\RP^1)$ consists of $2m$ rays at angles $k\pi/m$; two of them lie along $\RP^1$, so $m-1$ enter the open upper hemisphere. We call these the \emph{interior ends} at the vertex. The $d$ faces in the upper hemisphere map homeomorphically onto hemispheres, so each face boundary makes exactly one monotone turn around $\RP^1$ \cite[Lemma~5.1.6]{DIK}. When all critical points are real, the interior ends are joined by $d-1$ disjoint \emph{chords}; a chord maps monotonically into one interval, and a boundary minimum is a maximum along its chord and conversely.
+ 
+
+ Label each interior end by its target interval and the direction of change away from the boundary. Matching opposite directions in a common interval without crossings, by pairing the first end with each admissible partner and recursing on the two enclosed lists, determines the net when the solution is unique; existence is guaranteed by the actual map.
+ 
+\subsection{Realization and deformation}
+A \emph{marked net} is an abstract net as above (a graph in the closed disc with colored, oriented edges and marked vertices over $0,1,\infty$) together with a value in the open target interval at each vertex not over $0,1,\infty$, strictly increasing along each edge between two such vertices.
+ 
+\begin{lemma}[Admissibility]\label{lem:adm}
+A marked net has no oriented monochrome cycle.
+\end{lemma}
+ 
+\begin{proof}
+At a vertex over $0$, $1$ or $\infty$ the incident edges of one color all point in or all point out (for instance at a pole, edges in $I_2$ point in and edges in $I_0$ point out). So an oriented monochrome cycle passes only through vertices carrying values, which strictly increase along it.
+\end{proof}
+ 
+\begin{lemma}[Realization]\label{lem:fill}
+Let a marked net have every face boundary making exactly one monotone turn. Then it is the net of a real rational map, unique after fixing three cyclically ordered real marks at prescribed positions. Two such marked nets that differ by an isotopy and by values varying continuously (for instance linearly) subject to their intervals and the edge inequalities are joined by a path of real maps of fixed degree realizing them, with continuous coefficients. The same holds after contracting a real path into a single vertex over $0$, $1$, or $\infty$, provided each face still makes one turn after deleting zero-length arcs.
+\end{lemma}
+ 
+\begin{proof}
+Double the disk by reflection. For each face glue a copy of its target hemisphere, identifying corresponding boundary arcs by their target values. The one-turn condition gives a bijection from the boundary of the cut face to the real target circle. At a vertex of $2m$ sectors use an $m$th root of a local target coordinate to give a complex chart. This produces a complex sphere with antiholomorphic reflection. Real uniformization produces a real rational function, and three ordered real marks fix its source coordinate. For exact marked values the normalized realization is unique: the facewise inverse compositions agree on edges and extend holomorphically at vertices.
+
+For finite interpolation in a fixed net, reparametrize the old target circle monotonically on each face boundary, mapping the old vertex values to the new ones by piecewise linear interpolation in angle. Adjacent faces use the same reparametrization on their common edge. Extend radially on the target hemispheres, with conjugate extensions on conjugate faces, and compose face by face. Over a compact interval with strict edge inequalities the finitely many positive slopes are bounded above and away from zero. The resulting equivariant quasiregular maps have Beltrami coefficients continuous in the essential supremum norm. Normalized real Beltrami uniformization \cite{AB} produces continuous normalized rational maps. For a fixed degree their homogeneous coefficient pairs are continuous up to scalar, as can also be seen by solving for them from evaluations at sufficiently many fixed generic source points. At the contracted graph use face filling directly after deleting the zero-length edges. The local construction below joins to that map from either side.
+
+\end{proof}
+ 
+\subsection{Two local moves}
+Each move contracts a short real path to a vertex over $v\in\{1,\infty\}$ and then perturbs that vertex \cite[Prop.~5.2.2]{DIK}. Let $w$ be the real target coordinate $w=-1/R$ (for $v=\infty$) or $w=R-1$ (for $v=1$), and let $\xi$ be a real local coordinate at the contracted vertex. We list real events in increasing order and say that an inner end keeps its \emph{attachment} if its partner outside a small disc $U$ about the vertex is unchanged.
+ 
+\begin{lemma}[Local moves]\label{lem:moves}
+Let $R$ be as above. Suppose the value of $c$ can be moved to $v$ with all edge inequalities strict until the collision, and the contraction preserves the disk and the one-turn property of all faces. The following deformations preserve the exterior net attachments.
+\begin{enumerate}
+\item[(a)] \emph{Splitting.} Suppose the real events contain $X\,c\,X$: two double points over $v$ and between them a simple critical point $c$. Then there is a real deformation with local model $w=\pm(\xi^2+s)^2$, $s$ passing from negative to positive, after which $X\,c\,X$ is replaced by one real critical point $c'$, a minimum if $c$ was a maximum and conversely, with value on the same side of $v$, and an upper vertex $X^*$ over $v$ at $i\sqrt s$ with four arms: one to $c'$, and three to the former partners of the inner ends of $X$, $c$, $X$, in their order.
+\item[(b)] \emph{Collision.} Suppose the real events contain $T\,c\,D$ or $D\,c\,T$, where $T$ is a pole of even order $m\ge2$, $c$ a simple critical point and $D$ a simple pole. Then, with $v=\infty$, there is a real deformation with local model $w=\kappa\,\xi^m(\xi-s)$, $\kappa\neq0$, $s$ changing sign, after which the order of the three events is reversed, $T$ still has order $m$ and the sign of $R$ on both sides of $T$ is reversed. The free critical point lies at $\tfrac{m}{m+1}s$. The $m$ inner ends at $c$ and $T$, listed in real order, keep their attachments in that order: the list $c,T_0,\dots,T_{m-2}$ becomes $T_0,\dots,T_{m-2},c$, or conversely.
+\end{enumerate}
+\end{lemma}
+ 
+\begin{proof}
+Contract the two edges whose images shrink to $v$, and realize the contracted net by Lemma~\ref{lem:fill}. In a small real analytic coordinate $\xi$ on the source around the contracted vertex, the resulting map in the target coordinate $w$ is $\pm\xi^4$ in (a) and $\kappa\xi^{m+1}$ in (b). In a smaller disk replace these by $\pm(\xi^2+s)^2$ and $\kappa\xi^m(\xi-s)$, respectively. Interpolate the correction to zero by a conjugation-invariant smooth cutoff in an annulus. The derivative of the unperturbed power is bounded away from zero on this annulus. Hence for small $|s|$ the correction is small in $C^1$ there and the maps remain locally orientation preserving with uniformly bounded distortion. The inner disk models are holomorphic and the exterior is unchanged before uniformization. The corrections and the Beltrami coefficients on the annulus are continuous in $s$, so normalized uniformization gives the required continuous family of rational functions through $s=0$. No new critical points occur in the annulus. Its net arcs continue by transversality.
+
+In (a) the real diameter, imaginary axis, and the branches $(\Im\xi)^2-(\Re\xi)^2=s$ describe the net in the inner disk. For $s>0$ the upper vertex at $i\sqrt{s}$ has one arm to the real point $c'$ and three to the old outside attachments. In (b) differentiating the model gives the free critical point and the reversal of the real events. The $m$ upper ends at the real critical vertices cannot join one another inside the small half-disk. Such an arc together with the relevant part of the real diameter would bound a region on whose boundary $\Im w=0$, contrary to the maximum principle. The $m$ upper ends therefore reach the outer semicircle in order. This preserves all exterior partners, even when an arm goes to a nonreal vertex outside the disk.
+
+On the side reproducing the original graph, the new map is joined to the starting map by finite interpolation in that graph. Thus no assertion about convergence of an unnormalized family is needed. Every stage preserves the unaffected marked divisors. This is the local perturbation of the covering in \cite[Prop.~5.2.2 and Cor.~5.2.3]{DIK} with the stated local models.
+
+\end{proof}
+ 
+%======================================================================
+\section{First merger: a degree-ten map (orbits 24903 and 21819)}\label{sec:merge1}
+%======================================================================
+ After Section~\ref{sec:census} the census orbits fall into $58$ groups, each in a single chamber. Sections~\ref{sec:merge1}--\ref{sec:merge3} each join two groups by a rigid isotopy that leaves the patchwork regime. Here the orbits are $24903$ and $21819$, in groups of sizes $4$ and $808$. Near each realization the septic is given by germs whose essential part is a degree-ten real rational map; the two maps have nets that become identical after splitting a colliding pair of double poles, so they can be joined by Lemma~\ref{lem:fill} and \ref{lem:moves}, and the path lifts back to septics.
+\subsection{The germs}
+For small $r>0$ put $F_j=\sum_{i=0}^{7-j}s_{ij}r^{h_{ij}}X^iZ^{7-i-j}$. For $j=1,2,3$ the signed heights $s_{ij}h_{ij}$ (increasing $i$; $-0$ means coefficient $-1$) are:
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Orbit & $j$ & $(s_{ij}h_{ij})_i$\\\midrule
+24903 & 1 & $+49,+31,+15,+0,+5,+11,+19$\\
+      & 2 & $-29,+12,+0,-0,-2,+9$\\
+      & 3 & $+11,-7,+4,-2,+1$\\
+21819 & 1 & $+21,+15,+10,+6,+3,+1,+0$\\
+      & 2 & $+16,-7,-0,-0,+2,+9$\\
+      & 3 & $+12,-1,+5,-10,+19$\\\bottomrule
+\end{tabular}
+\end{center}
+For $j\in\{0,4,5,6,7\}$ take $h_{ij}=100(7i^2+ji)$, $s_{i0}=(-1)^{i+1}$ and $s_{ij}=(-1)^{ij}$ for $j\ge4$. Put
+\[
+G_t=\sum_{j=0}^7 t^{e_j}Y^jF_j,\qquad e=(1,0,0,0,1,4,9,16),\qquad t=r^{100000}.
+\]
+The lower triangles at heights $h+100000e$ are $49$ unimodular triangles ($20$ in the middle strip $1\le j\le3$), with twisted sets
+\[
+24903:\ 03\text{--}22,\ 03\text{--}31,\ 22\text{--}43,\ 31\text{--}43;\qquad 21819:\ 01\text{--}13,\ 01\text{--}22,\ 13\text{--}61,\ 22\text{--}61
+\]
+(\file{q49outer.py}, \file{q49strip.py}). By Proposition~\ref{prop:equaltwist} these represent the orbits.
+ 
+\subsection{The rational map}
+Let $(C,B,A)=(F_1,F_2,F_3)$, binary forms of degrees $6,5,4$. The middle rows read $Y(C+BY+AY^2)$, and we consider
+\[
+R=\frac{4AC}{B^2},\qquad P=AC,\qquad K=P'B-2PB',\qquad R'=\frac{4K}{B^3}.
+\]
+$R$ has degree $10$ with five double poles; $K$ has degree $13$. In the germ $r\to0$ the roots of $C,B,A,K$ are determined by Newton polygons: on each lower edge of slope $-a$ substitute $x=r^au$; unit edges give linear initial equations with nonzero constant and length-two edges give $1-u^2$; the $28$ leading pairs $(a,u)$ are distinct, so all roots are real, simple, and strictly ordered. At each zero of $C$, $x<0$ and $B<0$; at each zero of $A$, $x>0$ and $B>0$; the leading coefficients of $C$ and $A$ are positive. At each root of $K$, $\mathrm{ord}_rP\neq2\,\mathrm{ord}_rB$ decides whether the critical value lies in $I_0$, $I_1$ or $I_2$.
+ 
+
+To join $24903$ and $21819$ we deform one map $R$ into the other, and for this we compare their nets. A net is determined by its \emph{boundary word}, the cyclic sequence of real events of $R$ along $\RP^1$, together with the pairing of its interior ends by arcs (\emph{chords}) in the upper hemisphere. We read the words off the germs, determine the chords, and show that after one local move the two nets coincide.
+
+\emph{Boundary words.} The marks $0,1,\infty$ cut $\RP^1$ into $I_0=(-\infty,0)$, $I_1=(0,1)$ and $I_2=(1,\infty)$. The zeros of $R=4AC/B^2$ are the roots of $C$ and of $A$, recorded by the letters $C$ and $A$; the poles are recorded by $U$/$D$ according as $R\to+\infty$ or $R\to-\infty$; and critical points whose critical value lies in $I_0$, $I_1$, $I_2$ are recorded by $n,l,h$ respectively (\emph{negative}, \emph{low}, \emph{high}). Read along $\RP^1$ starting at the first $C$ after the $A$ block, the boundary words are
+\[
+24903:\ \word{CnClCDnDClCnCUlhAnAlAnAUlhlU},\qquad 21819:\ \word{CnClCnClCnCUlhADnDAlAnAUlhlU}.
+\]
+Each letter is one real point, in cyclic order; for instance $DnD$ is two adjacent poles with $R\to-\infty$ separated by a negative maximum. The two words differ only in the position of $DnD$. Exactly ten adjacent pairs straddle $1$, so all points over $1$ are real and simple; the $18$ critical points are simple and real.
+
+\emph{Chords.} Each of the eighteen simple ramification points, including the five double poles, has one interior end, which an arc in the upper hemisphere joins to another end over the same interval of $\RP^1$. The admissible pairings are: $U$ or the $n$ inside $DnD$ (denoted $n^{\ast}$) with any other $n$ in $I_0$; a low maximum $l$ between zeros with a low minimum $l$ next to $h$ in $I_1$; $D$ with $h$ in $I_2$. Numbering the letters of each word from $0$, the unique noncrossing solutions (\file{q49surgery.py}) are
+\begin{align*}
+24903&:\ (1,27)(3,26)(5,25)(6,17)(7,15)(9,14)(11,13)(19,24)(21,23),\\
+21819&:\ (1,27)(3,26)(5,16)(7,12)(9,11)(13,15)(17,25)(19,24)(21,23).
+\end{align*}
+In both, $n^{\ast}$ is a boundary maximum below its chord partner, and the two $D$'s are joined to the two $h$'s. See Figure~\ref{fig:pole}.
+ 
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.82\textwidth]{pole_collisions_24903_21819.pdf}
+\caption{Upper source hemispheres for the two degree-ten maps (top) and the common net after splitting the pole (bottom). Increasing cyclic order is drawn clockwise; letters are the real events, numbers index the words from zero. Points over $1$ are implicit. Interior arcs are colored by their target interval. After splitting, $n^{\ast}$ remains as a real minimum and the two double poles form a conjugate pair. The upper pole has arms at $5,13,15,23$ in the renumbered word.}
+\label{fig:pole}
+\end{figure}
+ 
+\subsection{The deformation}
+Move $R(n^{\ast})$ down to $-\infty$; all inequalities persist since its real neighbors are poles and it lies below its partner. Contracting the two shrinking real edges $D$--$n^{\ast}$--$D$ produces one vertex over $\infty$ with eight sectors; every face still makes one turn and meets the collapsing segment in one piece, so Lemma~\ref{lem:fill} gives a real map $R_*$ with a real pole of order four. By Lemma~\ref{lem:moves}(a) with $v=\infty$, splitting it gives an upper pole with arms to $n^{\ast}$, to the two $h$, and to the former partner of $n^{\ast}$. After deleting $D$ twice, both boundary words read
+\[
+\word{CnClCnClCnCUlhAnAlAnAUlhlU},
+\]
+with chords $(1,25)(3,24)(7,12)(9,11)(17,22)(19,21)$ and a four-valent vertex over $\infty$ with ends $5,13,15,23$ in this cyclic order. The marked nets coincide, including target arcs; no face contains both opposite $n$-ends. Interpolating on the common net (Lemma~\ref{lem:fill}) and reversing the second deformation gives a path of rational maps along which all zeros and points over $1$ stay simple and real and all pole orders stay even.
+ 
+\subsection{Back to septics}
+Keep $\infty$ in the gap from the last $A$ to the first $C$ and $0$ in the gap from the last $C$ to the first $A$ (a continuous three-point normalization plus a positive dilation matches both end charts). Take $C$, $A$ as products of the root factors with interpolated positive leading coefficients, normalize the numerator to $4AC$; the denominator is a real form with even divisor, positive at the first $C$ root, hence a positive multiple of a square; take the square root $B$ negative there. This choice is unique and continuous and recovers both original $B$. The quadratic $C+BY+AY^2$ is smooth at all finite nonzero fiber coordinates over all of $\CP^1$ (if $A=0$ then $B\ne0$; otherwise complete the square and use simplicity of the zeros of $B^2-4AC$).
+ 
+
+\emph{Uniform gluing.} With the outer rows of $G_t$ fixed, the roots of rows $0,4,5,6$ are respectively positive, negative, positive, negative and simple, and row $7$ is constant, so adjacent rows outside the middle have no common root. Suppose singular points persist as $t\to0$ along a convergent subsequence of path parameters. $[0:1:0]$ is not on the curve, and $Y=0$ is handled by row $0$. Otherwise normalize, divide $G_t$, $\partial_xG_t$, $Y\partial_YG_t$ by $\max_jt^{e_j}|Y|^j$, and pass to limits: the surviving rows lie on a lower face of the row heights. A single row would have a multiple root; two adjacent rows a common root; the middle face (three rows in geometric progression) a singularity of the middle quadratic. All are impossible.
+ 
+
+\emph{Joining the ends.} At each endpoint the triangulation is unchanged for $t=r^M$, $M\ge100000$ (supporting gaps $\ge1$ with nonnegative slope in $M$; \file{q49outer.py}); the barycenter argument of Lemma~\ref{lem:gap} gives nonsingularity for all such $M$ and small $r$. Choosing $r$ small at both ends and then one $t\le r^{100000}$ small enough for the compact path, we obtain a rigid isotopy. Hence $24903\sim21819$, merging groups of sizes $4$ and $808$ ($57$ groups remain).
+ 
+%======================================================================
+\section{Second merger: a cubic on a ruled surface (orbits 24854 and 24827)}\label{sec:merge2}
+%======================================================================
+ 
+\subsection{Endpoints}
+Write $G=\sum_{j=0}^7F_j(X,Z)Y^j$ with coefficient $\pm r^h$ of $X^iZ^{7-i-j}$ in increasing $i$:
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+$j$ & 24854 & 24827\\\midrule
+0 & $+154,+121,+89,+59,+31,+4,+8,+13$ & $-27,+18,-10,+4,-0,+13,-30,+48$\\
+1 & $+104,-70,+39,-10,-1,+2,-5$ & $-22,-12,-5,-0,+4,+18,+34$\\
+2 & $+56,+21,-4,+0,+0,+2$ & $-19,+8,-2,-1,-10,+25$\\
+3 & $+9,+0,+3,+7,+13$ & $-25,+12,-0,+4,+18$\\
+4 & $-18,+18,-20,+25$ & $-32,+37,-44,+52$\\
+5 & $+39,+38,+39$ & $+83,+87,+93$\\
+6 & $-61,+61$ & $-135,+140$\\
+7 & $+85$ & $+189$\\\bottomrule
+\end{tabular}
+\end{center}
+The second chart also uses $G(X,Y,Z)\mapsto -G(-X,Y,Z)$. Each gives $49$ unimodular triangles, $33$ in $0\le j\le3$, with twisted sets $24854$: $03$--$50$, $13$--$50$, $13$--$52$ and $24827$: $02$--$23$, $04$--$33$, $23$--$40$, $33$--$40$ (\file{q50rows.py}); these lie in groups of sizes $32$ and $4$.
+ 
+\subsection{The cubic map}
+Let $(D,C,B,A)=(F_0,F_1,F_2,F_3)$ and view $AY^3+BY^2+CY+D=0$ on the compactified total space of $\mathcal O(1)$ over $[X:Z]$; the section at infinity meets it in four simple marks at the zeros of $A$. Put
+\[
+P=3AC-B^2,\quad Q=2B^3-9ABC+27A^2D,\quad H=4P^3+Q^2=-27A^2\operatorname{disc},\quad \mathcal J=\frac{4P^3}{H},
+\]
+with $\operatorname{disc}$ the discriminant of the cubic, and $W=3P'Q-2PQ'$, so $\mathcal J'=4P^2QW/H^2$. Here $\deg P,Q,\operatorname{disc}=10,15,22$, $\deg W=23$, and $W$ vanishes at the four marks. Exact root isolation in the germ (\file{q50net.py}; Newton polygons with synthetic division at $u=\pm1$ and recursive refinement, exact comparison of $70$ events) shows that $P$, $Q$, $W$, $\operatorname{disc}$, and $A$ have $10$, $15$, $23$, $22$, and $4$ simple real roots, respectively, all distinct except that $W$ vanishes at the four marks (the roots of $A$), as it must at double poles of $\mathcal J$; $A$ has positive leading coefficient and $B<0$ at every mark. $\mathcal J$ has degree $30$: ten triple points over $0$, fifteen double points over $1$, four marked double poles and $19$ further simple critical points; $20+15+4+19=58=2\cdot30-2$, so all ramification is real.
+ 
+\subsection{Nets and crossings}
+\emph{Boundary words.} As in Section~\ref{sec:merge1}, we record the real events of $\mathcal J$ along $\RP^1$ in cyclic order, now with $P,Q$ for points over $0,1$, $A$ for marked double poles, $D$ for simple poles, and $W$ for the remaining critical points. Starting at the third $A$, the boundary words are
+\begin{align*}
+24854&:\ \word{AQDPQPDQWQ\,DPQPDQWQDP\,QPAPQPDQWQ\,DPQPDQDWDW}\\
+&\phantom{:}\ \ \word{DWDWDWDWDW\,DQWQDWDWDW\,DWDWDWAWAW},\\
+24827&:\ \word{AQDPQPDQWQ\,DPQPDQWQDP\,QPAPQPDQWQ\,DPQPDQDWDW}\\
+&\phantom{:}\ \ \word{DWAWDWDWDQ\,WQDWDWDWDW\,DWDWDWDWAW}.
+\end{align*}
+There are $58$ ends and $29$ chords. The interior ends are also called \emph{slots}; they are indexed from zero in order of departure inside the upper disk, so a triple point supplies two slots. The interval starts at $I_2$ before the first $A$; it switches $I_0\leftrightarrow I_2$ at $D$, $I_0\leftrightarrow I_1$ at $P$, and is fixed at $A,Q,W$. At $P$ the two ends, in order, carry the outgoing and incoming intervals, the $I_1$ end increasing and the $I_0$ end decreasing (local model $c\,\xi^3$ at a triple point over $0$). At $A$ and $Q$ the end takes the other interval adjacent to the special value, directed away from it; at $W$ take the same interval with max/min reversed. Each word has a unique noncrossing solution (\file{q50net.py}).
+ 
+
+\emph{Nine direct moves.} We refine the letters: $A_\pm$ is a mark at which $\mathcal J\to\pm\infty$ (a double pole has the same sign on both sides), and a residual critical point $W$ is written $m$ if it is a minimum with critical value above $1$, $n$ if it is a maximum with negative critical value, and $h$ if it is a maximum with critical value above $1$. Subscripts on letters index positions in the word, counted from zero. By Lemma~\ref{lem:moves}(b) with pole order $2$, consecutive events $A_+\,m\,D\leftrightarrow D\,n\,A_-$ can be exchanged, preserving the interior ends and their attachments; the mark changes sign as it crosses the simple pole. Apply this at the zero-based starting indices $64,62,60,58,56,54$ of 24854 ($DWA\mapsto AWD$) and $42,44,46$ of 24827 ($AWD\mapsto DWA$); \file{q50net.py} verifies after each step that interval labels, signs and partner slots are unchanged. The moving mark is the first $A$ in the original affine order on both sides. The nets now agree outside positions $48$--$54$, which read $D\,n\,D\,Q\,h\,Q\,A_+$ and $A_+\,Q\,h\,Q\,D\,n\,D$ respectively, with the five interior ends attached in order to $P_{23},P_{23},A_{22},P_{21},P_{21}$, where $A_{22}=A_-$.
+ 
+
+\emph{Splitting the pair over $1$.} Lower $h$ to $1$ on both nets and contract $Q$--$h$--$Q$ to a vertex of local degree four over $1$; by Lemma~\ref{lem:moves}(a) with $v=1$ this becomes a real minimum $m>1$ and an upper double point $Q^*$ over $1$ with arms to $m$, $P_{23}$, $(A_-)_{22}$, $P_{21}$. Starting from the split 24854 net, apply two more crossings:
+\[
+D\,n\,D\,m\,A_+\ \longrightarrow\ D\,n\,A_-\,n'\,D\ \longrightarrow\ A_+\,m\,D\,n'\,D .
+\]
+The three upper ends keep partners $P_{23},Q^*,P_{21}$, and the result is exactly the split 24827 net, including the cyclic order at $Q^*$. Interpolate on this net and reverse the split. In each contraction, the two real edges shrink while the other edges keep their target order. A verification of the rotation systems in \file{audit\_short\_second\_merger\_faces.py} traces thirty disk faces in each of the twenty-eight graphs used. This includes the two original nets, nine direct crossings and their contractions, both $Q$ contractions and split nets, and the last two pole crossings and their contractions. Every face makes one monotone turn and the two terminal split nets agree.
+ 
+\subsection{Back to septics}
+Keep the four $A$ marks finite in matching order with $\infty$ in the gap between the fourth and the first; take $A$ with positive leading coefficient. Write $\mathcal J=N/H$, scale so that $H-N>0$ at the first mark with the end values, and recover $4P^3=N$ and $Q^2=H-N$ with $Q<0$ there; roots of forms depend continuously since power maps are proper and the roots are unique. This recovers $Q$ at both ends, as $Q(a)=2B(a)^3$ at a mark. Interpolate a quintic $B$ with $B(a)=-Q(a)/(2P(a))$ at the marks (free up to $A$ times a linear form, so both end quintics are attained) and set
+\[
+C=\frac{P+B^2}{3A},\qquad D=\frac{Q+B^3+3BP}{27A^2}.
+\]
+At each mark $P=-B^2$, $Q=2B^3$, and the second numerator also has vanishing derivative since $H'=4B^3(Q'+3BP')=0$ there; so $C,D$ are polynomial. The discriminant $-H/(27A^2)$ has $22$ simple zeros throughout; no fiber vanishes identically; and a singular point would force a double zero of the discriminant (in a fiber chart with the point at $0$ the constant and linear coefficients vanish to orders $\ge2$ and $\ge1$). Thus the relative cubic is smooth over $\C$.
+ 
+
+ At both ends the leading coefficients of rows $3$--$7$ are positive, with root orders of adjacent rows $3333444$, $55444$, $556$. With the $A$ roots fixed at either end, interpolate the other roots to positions after the last $A$ root ordered by rows $5,4,6$. The constraints are linear. Carry these positions by translation with the last $A$ root and interpolate the positive leading coefficients. Multiply row $j$ by $t^{\max(0,j-3)^2}$; the argument of Section~\ref{sec:merge1} applies (bounded $Y$: the smooth cubic; unbounded $Y$: one row or two adjacent rows survive), giving one $t$ along the path. At the ends, $t=r^M$, $M\ge0$, preserves the triangles with gaps $\ge1$ (the added weights are convex and affine on each triangle; \file{q50rows.py}), and Lemma~\ref{lem:gap} joins to $t=1$ for sufficiently small fixed $r$ with $-\log_2r\ge48$. Hence $24854\sim24827$, merging the groups of sizes $32$ and $812$ ($56$ groups remain).
+ 
+%======================================================================
+\section{Third merger: a marked pole of order four (orbits 24855 and 23570)}\label{sec:merge3}
+%======================================================================
+ 
+\subsection{Endpoints and the split}
+Let $r=2^{-48}$ and let $\pm h$ denote the coefficient $\pm r^h$ of $X^iY^jZ^{7-i-j}$, $i$ increasing; both use the coordinate permutation $(2,0,1)$, which lists the old exponent indices in their new order, counted from zero: $(i,j,k)\mapsto(k,i,j)$, so that an old equation $F(X,Y,Z)=0$ becomes $F(Y,Z,X)=0$ in the new coordinates.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+$j$ & 24855 & 23570\\\midrule
+0 & $-128,-99,-72,-47,-24,-2,-5,-10$ & $+111,-88,+66,-47,+30,-15,+1,-12$\\
+1 & $-86,+58,-32,+8,+0,-2,+6$ & $+80,+56,+36,+18,+2,-2,-12$\\
+2 & $-46,-19,+3,-0,-1,-4$ & $+50,-27,+8,+0,+5,-14$\\
+3 & $-8,-0,-4,+10,+27$ & $-24,+0,-0,+16,+43$\\
+4 & $+9,-21,+35,-51$ & $+1,-23,+47,-73$\\
+5 & $+49,+62,+77$ & $+57,+80,+105$\\
+6 & $+91,-105$ & $+115,-139$\\
+7 & $+135$ & $+175$\\\bottomrule
+\end{tabular}
+\end{center}
+Each gives $49$ unimodular triangles (\file{q51p\_verify.py}) with twisted sets $24855$: $03$--$50$, $04$--$52$, $13$--$50$, $13$--$52$ and $23570$: $02$--$13$, $04$--$23$, $04$--$52$, $13$--$60$, $23$--$60$, in groups of sizes $1$ and $8$.
+ 
+Put $k=2i+5j-20$ and
+\[
+\mathcal F=\{k\le0\},\qquad \mathcal K=\{k\ge0\},\qquad \mathcal L=\mathcal F\setminus\{(0,4)\}.
+\]
+On $\mathcal L$ the polynomial is $D_7+C_6Y+B_5Y^2+AY^3$ with $A=Z^2A_2$; the cubic on the compactified $\mathcal O(1)$ has two finite transverse marks and one double contact with the section at infinity. We deform this compactified cubic, then add $\lambda Y^4Z^3$ to restore $\mathcal F$ with a single $E_8$-type point at $p=[0:1:0]$, and finally smooth that point with the common corner $\mathcal K$ along the entire path (Figure~\ref{fig:split}).
+ 
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{fig_split.pdf}
+\caption{The signed triangulations of orbits 24855 and 23570. The red segment is the primitive edge shared by the corner $\mathcal K$ and the far part $\mathcal F$; the blue boundary encloses the three triangles added to the cubic by the term at $(0,4)$. The corner has the same $15$ triangles and signs at both ends; the far part has $34$ triangles, $31$ of them in the cubic.}
+\label{fig:split}
+\end{figure}
+ 
+\subsection{The map and its net}
+With $P,Q,H,\mathcal J$ as in Section~\ref{sec:merge2} put $W=(3P'Q-2PQ')/A$, so $\mathcal J'=4P^2QAW/H^2$. After multiplying the septic by $2^{48\max h}$, the affine degrees of $A$, $W$, $P$, $Q$, and $\operatorname{disc}$ are $2$, $18$, $10$, $15$, and $22$, with leading signs $-$, $+$, $-$, $-$, and $+$, respectively (\file{q51a\_audit.py}). Each has exactly as many simple real roots as its degree, and these $67$ roots are pairwise distinct (isolated by Bernstein subdivision and Descartes' rule). Moreover $B>0$ at the two finite marks, $A_2(1,0)<0$, and $B(1,0)<0$. At infinity $A$ has a double zero and $P=-B^2$, $Q=2B^3\neq0$, so $T=[1:0]$ is a pole of order four approached through positive values. The degree is $30$ and $20+15+2+3+18=58$, so all branch values are real. 
+
+\emph{Boundary words.} The letters are those of Section~\ref{sec:merge2}, with one addition: $T$ for the marked pole of order four at $[1:0]$. Reading from the first finite $A$, the boundary words are
+\begin{align*}
+24855&:\ \word{AQDPQPDQWQ\,DPQPDQWQDP\,QPAPQPDQWQ\,DPQPDQDWDW}\\
+&\phantom{:}\ \ \word{DWDWDWDWDW\,DQWQDWDWDW\,DWDWDWTW},\\
+23570&:\ \word{AQDPQPDQWQ\,DPQPDQWQDP\,QPAPQPDQWQ\,DPQPDQTWDW}\\
+&\phantom{:}\ \ \word{DWDWDQWQDW\,DWDWDWDWDW\,DWDWDWDW}.
+\end{align*}
+The chord rules are those of Section~\ref{sec:merge2}, with: at a positive $T$ the three ends start in $I_0,I_2,I_0$ (at a negative $T$: $I_2,I_0,I_2$), by the fourth-power model; a $W$ lying between two consecutive points over $1$ (letters $Q$, each a local minimum of $\mathcal J$) is a maximum with critical value above $1$, and every other $W$ lies between two poles. For each of the two orbits the noncrossing matching is unique, and the two matchings consist of the same $29$ pairs when the interior ends are numbered in order along $\RP^1$ (\file{q51net.py}, \file{q51d\_surgery.py}).
+ 
+\subsection{The path of maps}
+\emph{Split.} At the last $Q\,W\,Q$ in each word (ends to $P_{23},A_{22},P_{21}$) lower the $W$ maximum to $1$ and apply Lemma~\ref{lem:moves}(a) with $v=1$ (here $H<0$); the result has a real minimum above $1$ and an upper $Q$ with arms to the two $P$, the marked $A$, and the new minimum.
+ 
+
+\emph{Fourteen passages.} After the split the words agree through index $35$; from $36$ on there are fifteen poles each followed by $W$, one of which is $T$, at index $64$ in 24855 and $36$ in 23570. In a consecutive $D\,W\,T$, $W$ is a minimum above $1$ or a negative maximum whose interior edge points away from $\infty$; moving its value to infinity preserves all inequalities (also if its partner is another $W$). Contracting $D$--$W$--$T$ gives a pole of order five with ten sectors. By Lemma~\ref{lem:moves}(b) with $m=4$, the order changes $D\,W\,T\to T\,W\,D$, the sign at $T$ reverses, and the list $W,T_0,T_1,T_2$ of inner ends becomes $T_0,T_1,T_2,W$ with the same attachments. Apply this fourteen times. The upper ends in the segment attach throughout to the slots
+\[
+35,34,33,30,27,26,25,\ast,21,20,19,16,13,12,11,8,5,4,
+\]
+(with $\ast$ denoting the interior $Q$), the fourth arm of $Q$ passing successively through the three $T$ slots (Figure~\ref{fig:arm}). The two terminal split nets agree, including target arcs, cyclic order, and the identification of the marked poles. Interpolate there and undo the split at 23570. \file{q51p\_faces.py} traces the $30$ upper faces of all $33$ nets used (two endpoints, two $Q$ contractions, fifteen split states, fourteen pole contractions), showing that each boundary turns once monotonically with opposite orientations across interior edges.
+ 
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{fig_fourth_arm.pdf}
+\caption{Attachment of the fourth arm of the interior $Q$ vertex in five successive states. Gold marks the three ends at $T$; green follows the same arm throughout.}
+\label{fig:arm}
+\end{figure}
+ 
+\subsection{Lifting to the cubic}
+Put $T$ at infinity and the two finite marks at their interpolated positions by a continuous oriented projective change of source coordinate. Let $A=Z^2A_2$ with $a=A_2(1,0)<0$ interpolated. Writing $\mathcal J=N/H$, scale so that $(H-N)(1,0)>0$ interpolates the end values (possible even at an order-five pole), and recover $4P^3=N$ and $Q^2=H-N$ with $Q(1,0)<0$; at both ends $Q(1,0)=2B(1,0)^3<0$. Put $\beta=-Q/(2P)$ near the divisor of $A$ and choose a quintic $B\equiv\beta\pmod A$: four independent conditions (values at two finite marks, value and derivative at infinity), with kernel $A$ times linear forms, so both end quintics are attained; $b=B(1,0)<0$ throughout. The identities
+\[
+\beta^2+P=\frac{H}{4P^2},\qquad Q+\beta^3+3\beta P=-\frac{QH}{8P^3},\qquad A^2\mid H
+\]
+show that $C=(P+B^2)/(3A)$ and $D=(Q+B^3+3BP)/(27A^2)$ are polynomial (the first variation of the second numerator at $\beta$ is $3(\beta^2+P)(B-\beta)$, and the remainder contains $(B-\beta)^2$). As in Section~\ref{sec:merge2} the relative cubic is smooth over $\C$; at a fivefold pole the residual order of $\operatorname{disc}$ is $5-4=1$.
+ 
+\subsection{The apex and the corner}
+Let $G_\lambda=F+\lambda Y^4Z^3$. There is a common $\lambda>0$ with no singularities off $p$ along the path. Otherwise take $\lambda\to0$ and normalize; bounded $Y$ is excluded by the smooth cubic. For $t=1/Y\to0$: if $Z$ stays away from $0$ the equation $\lambda+tA_2+t^2B+t^3C+t^4D=0$ and its derivatives force a repeated root of $A_2$ in the limit; otherwise in $X=1$, $z=Z/X$,
+\[
+g=\lambda z^3+tz^2A_2(1,z)+t^2B(1,z)+t^3C(1,z)+t^4D(1,z),
+\]
+and since $b\neq0$, $g_t=0$ has the unique small solution $t(z)=-az^2/(2b)+O(z^3)$, with $g(z,t(z))=z^3\bigl(\lambda-\tfrac{a^2}{4b}z+O(z^2)\bigr)$, whose parenthesis has nonzero derivative; so there is no multiple zero with $z\ne0$, and $t(0)=0$ is excluded. Take $\lambda$ below both original apex coefficients. Prepend and append the paths changing only the apex coefficient at the two fixed far ends, each between its prescribed value and this chosen value. The restricted gap estimate and the verified height inequalities below keep those far curves nonsingular off $p$. Use the resulting compact path of far curves for the corner attachment.
+ 
+
+At $p$ put $x=X/Y$, $z=Z/Y$, $m=7-i-j$; then $3i+5m=15-k$, and the only terms of weight $15$ are $\lambda z^3+bx^5$ ($\lambda>0>b$). Normalize the two end corner polynomials on $\mathcal K$ by $x\mapsto|b|^{-1/5}x$, $z\mapsto\lambda^{-1/3}z$ so that the shared edge is $z^3-x^5$, and interpolate the normalized heights with fixed signs; since the corner triangulations agree, the gap estimate shows each normalized corner $\widehat K_s$ is smooth in $\C^2$. Along the path use $K_s(x,z)=\widehat K_s(|b(s)|^{1/5}x,\lambda(s)^{1/3}z)$ and add to the far form the terms of $K_s$ with $k>0$ multiplied by $\epsilon^k$. A single small $\epsilon$ works: a limiting singularity lies at $p$; with $\rho=\max(|x|^{1/3},|z|^{1/5})$, if $\rho/\epsilon$ is bounded, rescaling $x=\epsilon^3u$, $z=\epsilon^5v$ gives a singular zero of the affine corner; otherwise rescaling by $\rho$ leaves only $\lambda v^3+bu^5$, which has no singular zero with $\max(|u|,|v|)=1$.
+ 
+
+ Adding nonnegative multiples of $\max(k,0)$, or increasing the height at $(0,4)$ on $\mathcal F$, preserves all lower triangles with gaps $\ge1$, so decreasing $\epsilon$ or $\lambda$ at the ends is covered by Lemma~\ref{lem:gap} at $r=2^{-48}$. Hence $24855\sim23570$, merging groups of sizes $1$ and $8$.
+ 
+ 
+\begin{corollary}\label{cor:upper}
+$\cess\le58-3=55$.
+\end{corollary}
+ 
+\begin{proof}
+Each of the three edges $24903\sim21819$, $24854\sim24827$, $24855\sim23570$ joins two distinct components of the graph obtained so far (\file{q51count.py}).
+\end{proof}
+ 
+%======================================================================
+\section{Lower bound 51: quartic cofactors and ordered ovals}\label{sec:lower51}
+%======================================================================
+ 
+Throughout, $C$ is a nonsingular maximal septic with pseudoline $J$ and ovals. Rigid isotopy carries the real components along, so a choice of a point on each component (a \emph{mark}) can be continued along any path; moreover, the space of all such choices, a product of $16$ circles, is connected. A \emph{lift} of a point of $\RP^2$ is a representative in $\R^3\setminus\{0\}$. For a lift $\tilde p$ and a degree $d$, the \emph{degree-$d$ row} of $\tilde p$ is the vector of values at $\tilde p$ of the $\binom{d+2}{2}$ monomials of degree $d$ in a fixed order; a curve of degree $d$ passes through given points exactly when its coefficient vector is orthogonal to their rows.
+ 
+\begin{lemma}[Quartic cofactors]\label{lem:cofactor}
+Let $A_i$ be the row of the $15$ quartic monomials at a lift of the mark on the $i$-th component. Any $15$ of the $16$ rows are independent. Hence there is a unique relation $\sum_ic_iA_i=0$ with $c_J=1$, no $c_i$ vanishes, and the signs $\sgn c_i$ are invariant under motion of the marks and under rigid isotopy.
+\end{lemma}
+ 
+\begin{proof}
+A nonzero quartic through $15$ marks meets each of those $15$ circles in at least two points with multiplicity (dividing by $(X^2+Y^2+Z^2)^2$ gives a section of a trivial line bundle, so zeros of odd order pair up), giving $\ge30>28$ intersections; a nonsingular septic is irreducible, so Bézout applies. Positive rescaling of rows and changes of basis preserve the signs.
+\end{proof}
+ 
+\begin{lemma}[Protected triples]\label{lem:protected}
+Let $C$ be a maximal septic with one nonempty oval $O$ containing one or more inner ovals. Choose coherent lifts $v_a\in\R^3\setminus\{0\}$, in one sheet over the disc $\RP^2\setminus J$, of points $a$ on or inside the ovals, and put $\chi(a,b,c)=\sgn\det(v_a,v_b,v_c)$. If $a,b,c$ lie on or inside three distinct ovals other than $O$, and at least one of the three ovals lies inside $O$, then $\chi(a,b,c)\neq0$; we call such triples \emph{protected}. Their signs are independent of the chosen points and invariant under rigid isotopy, up to one common reversal of the lifts.
+\end{lemma}
+
+\begin{proof}
+A line through $a$, $b$, and $c$ would meet the three ovals and $O$ at least twice each, counting multiplicities, and $J$ at least once: at least nine intersections, contrary to Bézout. This is the argument of \cite[proof of Thm.~10.1]{Williams}.
+\end{proof}
+
+\begin{remark}
+Protected triple signs are the invariants used in \cite[\S10]{Williams} to separate $1{,}558$ primitive $T$-curve families \cite[\S1]{Williams}. Here they serve the finer purpose of ordering the marks within a single scheme.
+\end{remark}
+
+
+
+\subsection{The test for \tc{42}}
+For the two representatives 18158 and 18113 (scheme $J\sqcup13\sqcup1\langle1\rangle$), exactly six cofactors are negative, all on outer ovals; call their marks $p_0,\dots,p_5$, and let $x$ be a mark on the inner oval $I$. As in \cite[\S10]{Williams}, write $Q(a_1,\dots,a_6)$ for the sign of the determinant of the conic rows of six lifted points, with monomials ordered $(Z^2,XZ,YZ,X^2,XY,Y^2)$. The marks $p_0,\dots,p_5$ form an \emph{eligible sextuple} in the sense of \cite[\S10]{Williams}, by the following cofactor argument: if a real conic $D$ passed through them, evaluating the quartic relation at $D^2$ would give a sum of nonnegative terms with positive coefficients, forcing $D^2$ to vanish at all $16$ marks, contrary to Lemma~\ref{lem:cofactor}. Hence $Q(p_0,\dots,p_5)\neq0$ is a rigid isotopy invariant. In both examples the marks admit an order with $\chi(x,p_i,p_j)>0$ for $i<j$; it is unique in a given sheet, and reversing the sheet reverses it and changes $Q(p_0,\dots,p_5)$ by $(-1)^{15}$. Since a coordinate change $G$ acts on conic rows with determinant $(\det G)^4>0$, the convention $Q(p_0,\dots,p_5)=-1$ fixes sheet and order intrinsically along paths. Define $b_i$ by $V(x)=\sum_ib_iV(p_i)$, where $V$ denotes the conic row; then $\sgn b_i=-(-1)^iQ_i$, where $Q_i=Q(x,p_0,\dots,\widehat{p_i},\dots,p_5)$.
+
+\begin{proposition}\label{prop:cond1}
+The condition
+\begin{equation}\label{eq:cond1}
+b_0,b_2,b_4<0,\qquad b_1,b_3,b_5>0,\qquad \chi(p_1,p_3,p_5)<0
+\end{equation}
+is open and closed on marked nonsingular curves of this type.
+\end{proposition}
+
+\begin{proof}
+Openness is clear. At a limit all inequalities hold weakly. If $p_1,p_3,p_5$ were on a line $\ell$, evaluating the interpolation identity on $\ell^2$ would give $0<\ell(x)^2=\sum_{i\text{ even}}b_i\ell(p_i)^2\le0$. If $b_j=0$, a conic passes through $x$ and the other five marks; it is not a line pair (a line through $x$ contains at most one outer mark, any line at most three), so it is smooth, and it meets $O$ at least twice and each of the five marked ovals and $I$ at least twice, $14$ in all, so it misses $J$. Viewing it as an ellipse lifted coherently, the five points follow $x$ in increasing index order, so strict convexity gives $\chi>0$ on increasing triples. Parameterizing the conic, rows become $(1,t_i,\dots,t_i^4)$ up to positive factors and a fixed basis change, and the unique relation has coefficients $\lambda_i=\prod_{l\neq i}(t_i-t_l)^{-1}$, which alternate in sign; expressing the first row by the others gives a positive coefficient on the next. If $j=0$, the resulting $\chi(p_1,p_3,p_5)>0$ contradicts $\chi(p_1,p_3,p_5)<0$ established above. If $j>0$, the positive coefficient of the first surviving row contradicts $b_0\le0$.
+\end{proof}
+ 
+Condition \eqref{eq:cond1} holds for 18113 and fails for 18158: in both, $(Q_0,\dots,Q_5)=(+,\dots,+)$ and $Q(p_0,\dots,p_5)=-$, while $\chi(p_1,p_3,p_5)$ is $+$ for 18158 and $-$ for 18113.
+
+\subsection{Labels of the nested representatives}
+For each of the $54$ nested representatives (one nonempty oval with $k$ inner ovals and $14-k$ outer ovals) record: $k$; the cofactor signs normalized at $J$; and, for each inner oval, taking its mark as $x$, and every cyclic shift and reversal of the projective circular order of the $13$ directions from $x$ to the other marks (after cutting the circular order at a starting direction $f$, two directions $a,b$ are compared by $\chi(x,a,b)\,\chi(x,f,a)\,\chi(x,f,b)$), the inner/outer status, cofactor signs and protected triple signs in list order, multiplied by the sign of the first triple. The lexicographic minimum is a rigid isotopy invariant. Append \eqref{eq:cond1} when $k=1$, the six negative cofactors are on outer ovals and the positive order exists. This yields $46$ labels before and $47$ after the refinement. The only repeated labels are $\{6293,15680\}$, $\{16402,6072\}$ and $\{261,5907,24854,5842,17880,24855\}$.
+ 
+\subsection{The four unnested representatives}
+For orbits $0,18169,18170,18429$ (real scheme $J\sqcup15$) choose a point in the interior of each of the $15$ ovals, with coherent homogeneous lifts $v_a$ in one sheet as in Lemma~\ref{lem:protected}. Any four lifts satisfy a unique linear relation $\sum\lambda_av_a=0$; its coefficients are, up to a common positive factor, the \emph{cofactor-dependence signs} of the quartet used in \cite[\S10, Table~13]{Williams}, and their signs determine the Radon partition of the quartet. Call a quartet \emph{cyclic} if $0$ lies in the convex hull of its lifts. No subset of at most three lifts contains $0$ in its convex hull. Indeed, distinct projective points have lifts on different lines through $0$. A positive dependence on three distinct marks would put them on a line. It meets their three ovals in at least six points and $J$ in at least one. By B\'ezout the line meets $J$ in just one transverse point, and the complement of that point lifts coherently to an open semicircle. This excludes the positive dependence.
+
+The convex-hull condition is closed under motion. If it holds, $0$ is in the interior of the full-dimensional tetrahedron of lifts, since boundary membership or membership in a lower-dimensional convex hull would be witnessed by at most three lifts. Thus it is also open. On a cyclic quartet the four alternating cofactors are nonzero with one common sign up to a simultaneous change. This is the criterion used in the computation. Cyclicity persists along motions of the marks and along rigid isotopies.
+
+No conic through a cyclic quartet visits two further oval interiors. As in the eligible-sextuple argument of \cite[proof of Thm.~10.1]{Williams}, such a smooth conic would meet the six ovals at least $12$ times, so it meets $J$ at most twice. Choose an affine chart in which the smooth conic is an ellipse, and lift the ellipse continuously into the corresponding hemisphere. The comparison to the coherent sheet changes only where the conic crosses $J$. Hence matching the coherent lifts multiplies by $-1$ the lifts of a consecutive block of points (a run of points met without interruption along the conic, in cyclic order), leaving their positions unchanged. The line through the endpoints of a chord chosen in the two gaps separates the block strictly from the rest of the marks. Its homogeneous linear form is positive on all six lifts after the sign changes, so no quartet among them is cyclic. If all comparison signs agree, the affine hemisphere or its antipodal image suffices. A conjugate line pair or double line cannot visit six oval interiors, and two distinct real lines visiting them can be perturbed to a smooth conic still visiting them.
+
+A cyclic quartet is in general position, so its conic pencil has no other base point, and the other eleven points get distinct pencil parameters. Coloring each by the number of cyclic quartets containing it gives a circular word, invariant up to shift and reversal. The numbers of cyclic quartets are $12$, $40$, $100$ and $100$. For the last two orbits each word has eight entries $20$ and three entries $25$, and the number of words in which the three entries $25$ form one cyclic block is $25$ and $100$ respectively.
+
+\subsection{Evaluation at the endpoints}
+The two \tc{42} representatives are the primitive patchworks
+\[
+F_t=\sum_{a=0}^{35}\sigma_a\,t^{H_a}X^{i_a}Y^{j_a}Z^{7-i_a-j_a},\qquad \sigma_a\in\{\pm1\},
+\]
+with height function $H$ and sign distribution $\sigma$ in the sense of \cite[\S2]{Williams} (there written $\nu$ and $\epsilon$, with large parameter $1/t$), $(i_a,j_a)$ in lexicographic order, $\sigma_a=-1$ exactly for $a\in N$, and
+\begin{align*}
+18158:\ & N=\{9,10,12,14,22,23,25,30,32,35\},\\
+&H=(1728,2368,3072,3840,4736,5760,6912,8192,1152,768,1024,1856,\\
+&\quad 2816,3904,5120,640,320,128,0,1024,2176,256,0,64,\\
+&\quad 512,1600,0,256,640,1152,576,896,1344,1280,1664,2112),\\
+18113:\ & N=\{9,10,12,22,24,31\},\\
+&H=(1728,2368,3072,3840,4736,5760,6912,8128,1152,768,1024,1856,\\
+&\quad 2816,3904,13952,640,320,128,0,8960,19840,256,0,4288,\\
+&\quad 14976,25792,0,10496,21120,31872,16832,27392,38080,33792,44416,50880).
+\end{align*}
+The verifier shows that $49$ triangles of normalized area one with strict supporting functions and builds the $T$-curve on the four reflected copies $\Delta_g$ of $Q$, $g\in(\Z/2)^2$, with signs $\sigma_g(u)=(-1)^{g\cdot u}\sigma(u)$ as in \cite[\S2]{Williams}, doubled to the octahedral sphere so that the lifts are visible. There it traces $31$ circles, the $30$ lifts of the ovals and one antipodally invariant lift of $J$, together with the nesting tree, which identifies the coherent lifts. Viro's localization \cite[Thm.~1.1.D]{Viro} (via the weighted-mean map, a homeomorphism on each closed face by strict convexity of log-sum-exp, and the fact that limits of normalized weights are supported in one lower simplex) puts each real zero near the drawn segments, and the sign on each side of a thin annulus around a polygonal circle is the limiting patchwork sign. The signs are opposite, so the annulus contains an essential real zero circle. Harnack's bound gives at most $31$ circles on the sphere, including the single lift of $J$, and thus forces exactly one in each of these disjoint annuli. Points are placed on actual curves by choosing leading coordinates $(s_X2^ht^{-u/1013},s_Y2^kt^{-v/1013},s_Z)$, where $s_X,s_Y,s_Z\in\{\pm1\}$, the integer vector $(h,k)$ is perpendicular to a sign-changing edge, and $(u,v)/1013$ is a slope strictly between those of the two triangles of that edge, and applying the implicit function theorem. Determinant signs are determined exactly by their leading coefficients (maximal-weight assignment and tight-entry determinant). The constructed points approach the signed edge midpoints in the weighted chart, which identifies their ovals and lifts. Boundary marks used for the unnested test can be moved slightly into the oval interiors since all evaluated signs in those computations are strict. The labels transfer to $t=1/2$ by Lemma~\ref{lem:gap} (all gaps $\ge63$).
+
+\begin{theorem}\label{thm:51}
+$\cess\ge47+4=51$ (\file{dec13\_lower51.py}).
+\end{theorem}
+ 
+%======================================================================
+\section{Lower bound 53: nine points on a separating cubic}\label{sec:lower53}
+%======================================================================
+ 
+Let $C$ have real scheme $J\sqcup13\sqcup1\langle1\rangle$, with nonempty oval $O$, inner oval $I$, and $13$ outer ovals. Fix a mark $x\in I$ on the inner oval and marks $p_i$ on the outer ovals, with coherent lifts as in Lemma~\ref{lem:protected}, and put $\chi_{ij}=\chi(x,p_i,p_j)$, which is nonzero by Lemma~\ref{lem:protected}. A set of nine outer ovals is \emph{admissible} if the projections of the lifts of its marks to $\R^3/\R x$ do not lie in an open half-plane. A directed triangle $\chi_{ij}=\chi_{jk}=\chi_{ki}=+1$ suffices.
+ 
+\begin{lemma}\label{lem:rank9}
+For admissible nine marks the cubic evaluation rows have rank nine; hence there is a unique cubic $H$ through them, varying continuously.
+\end{lemma}
+
+\begin{proof}
+Otherwise a real cubic $G$ of the pencil passes through $x$. It meets the nine ovals and $I$ at least twice each and $J$ at least once, $21$ intersections in all, which is the Bézout bound; hence $G$ misses $O$ and meets $J$ exactly once, transversely. A reducible $G$ (a line times a conic) cannot visit nine outer ovals while containing $x$: a line through $x$ visits at most one of them and a conic through $x$ at most five, while a line visits at most three and a conic at most seven. If a real point of an irreducible $G$ at $x$ is smooth, its component stays inside $O$ because $G$ misses $O$. In the singular irreducible case the nonisolated real image of the rational normalization is connected and contains the outer marks. Thus the inside part must be a solitary double point at $x$. In the smooth case the inside component is an oval through $x$. Each line through $x$ has at least two intersections inside $O$, counted on the oval or at the solitary point, and meets the one-sided component $J_G$ exactly once. Projection from $x$ therefore maps $J_G$ homeomorphically onto the pencil of lines through $x$, and cutting at $J_G\cap J$ puts the nine coherent directions in an open semicircle, contradicting admissibility.
+\end{proof}
+
+\begin{lemma}\label{lem:sep}
+If a real cubic $H$ through the nine marks misses $I$ and $O$ and, evaluated on the coherent lifts, has opposite signs on them, then $H$ is smooth, has an oval in the annulus between $I$ and $O$ enclosing $I$, and its one-sided component $J_H$ carries all nine marks. For admissible marks this situation persists along every marked rigid isotopy.
+\end{lemma}
+
+\begin{proof}
+Opposite signs force a non-isolated real branch in the annulus. Irreducible singular cubics are excluded as in Lemma~\ref{lem:rank9}. Reducible ones are excluded because a line cannot be confined inside $O$, and the remaining line cannot visit nine outer ovals. The oval must enclose $I$. Persistence: openness is clear. While the situation holds, if $J_H$ meets $J$ with multiplicity one, the semicircle argument contradicts admissibility; and the real intersection multiplicity on $J$ is odd by parity for the two pseudolines. Thus it is at least three, and with $18$ on the nine marked outer ovals all $21$ intersections are accounted for. In a limit these counts persist (argument principle in local coordinates along the moving septic), so no intersection with $I$ or $O$ can appear, the signs stay opposite, and the first part applies again.
+\end{proof}
+ 
+\subsection{The residue}
+Fix $P_0$ on $J_H$ and an orientation; label the other marks $P_1,\dots,P_8$ in order. The map $P\mapsto[P-P_0]$ identifies $J_H$ with the identity component of the real part of $\Pic^0(H)$, an oriented circle group $\cong\R/\Z$. Let $u_i\in[0,1)$ be the coordinate of $P_i$, so that $0=u_0<u_1<\dots<u_8<1$, and let $\eta\in\R$ lift the coordinate of $[h-3P_0]$, where $h$ is the divisor cut on $H$ by a line; it lies in the identity component. These vary continuously (normalized integrals of the residue differential).
+
+\begin{lemma}\label{lem:residue}
+$\rho=\bigl\lfloor\sum_{i=0}^8u_i-3\eta\bigr\rfloor \bmod 3$ is constant along marked rigid isotopies.
+\end{lemma}
+
+\begin{proof}
+Changing the lift of $\eta$ shifts the floor by a multiple of $3$. An integral value would mean $\sum P_i\sim3h$, so the nine marks would be cut out by a second cubic (restriction of plane cubics to $H$ has image of dimension $9=h^0(H,3h)$), contradicting Lemma~\ref{lem:rank9}; see \cite[Thm.~23.17]{Sutherland} for the divisor-class description of the group law.
+\end{proof}
+
+\emph{Computation.} Fix one of the nine labels, $a$, and order the nine labels $o_0=a,o_1,\dots,o_8$ so that $s_{o_i}s_{o_j}\chi_{o_io_j}=+1$ for $i<j$, where $s_a=1$, $s_i=\chi_{ai}$; this is the order along $J_H$ from $P_0$ (projection from $x$). For a triple $T=\{i,j,k\}$ of positions, $i<j<k$, put
+\[
+n(T)=\Bigl\lfloor\sum_{l\in T}u_l-\eta\Bigr\rfloor,\qquad n_0=n(\{0,1,2\}),\qquad v(T)=n(T)-n_0,
+\]
+and $d(T)=s_{o_i}s_{o_j}s_{o_k}\sgn\det(p_{o_i},p_{o_j},p_{o_k})$ on the coherent lifts. A triple is collinear iff $\sum_{l\in T}u_l-\eta\in\Z$, and moving one point of $T$ to the next position along $J_H$ changes the sum by less than one, with simple zeros of the determinant; so if $T'$ arises from $T$ this way, then $v(T')=v(T)+\mathbf 1_{\{d(T')\ne d(T)\}}$. Let $\varpi$ run over the $280$ partitions of the nine positions into three triples. For each $\varpi$ the three sums $\sum_{l\in T}u_l-\eta$, $T\in\varpi$, add up to $\sum_iu_i-3\eta$, and $\lfloor a\rfloor+\lfloor b\rfloor+\lfloor c\rfloor\le\lfloor a+b+c\rfloor\le\lfloor a\rfloor+\lfloor b\rfloor+\lfloor c\rfloor+2$ gives
+\[
+\max_\varpi S(\varpi)\le\Bigl\lfloor\sum_iu_i-3\eta\Bigr\rfloor-3n_0\le\min_\varpi S(\varpi)+2,\qquad S(\varpi)=\sum_{T\in\varpi}v(T).
+\]
+
+\begin{center}\small
+\begin{tabular}{llllcccc}
+\toprule
+Groups & Omitted labels & Order $o$ & Cycle & Group & Min & Max & $\rho$\\\midrule
+902, 40 & 5,10,11,12 & 0,4,8,6,9,7,3,2,1 & 0,7,6 & 902 & 3 & 5 & 2\\
+ & & & & 40 & 2 & 4 & 1\\
+1568, 987 & 8,10,11,12 & 0,4,9,6,7,5,2,3,1 & 0,2,5 & 1568 & 3 & 5 & 2\\
+ & & & & 987 & 1 & 3 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+In the table, \emph{Omitted labels} are the four outer ovals not among the nine, \emph{Order} lists $o_0,\dots,o_8$, \emph{Cycle} is a directed triangle $\chi_{ij}=\chi_{jk}=\chi_{ki}=+1$ showing admissibility, and \emph{Min}, \emph{Max} are $\min_\varpi S(\varpi)$ and $\max_\varpi S(\varpi)$. In every row $\text{Max}=\text{Min}+2$, so the displayed inequalities give $\lfloor\sum_iu_i-3\eta\rfloor-3n_0=\text{Max}$ and $\rho\equiv\text{Max}\pmod3$.
+
+For each curve of the table, write $H(q)=\det\bigl(\mu(q),\mu(P_0),\dots,\mu(P_8)\bigr)$ for $q\in\R^3$, where $\mu$ is the vector of the ten cubic monomials and the marks are taken on their coherent lifts. Then $H$ has signs $-,+$ at $x$ and at the mark on $O$ (the oval containing $I$), and its values along the lifted $J$ alternate six times, so $H\cdot J\ge3$; with $18$ on the marked outer ovals, $H$ misses $I$ and $O$, and Lemma~\ref{lem:sep} applies.
+
+A rigid isotopy between two curves of a pair need not respect the labels of the outer ovals. It carries them by some permutation $\psi$, and since the signs $\chi_{ij}$ are protected (Lemma~\ref{lem:protected}), $\psi$ satisfies $\chi'_{ij}=\epsilon\chi_{\psi(i)\psi(j)}$ for a global sign $\epsilon=\pm1$. So the residues must be compared under every such permutation, and these are enumerated. For 902/40 only the identity occurs, and $\rho$ differs ($2\ne1$). For 1568/987 the identity occurs ($2\ne0$), together with one permutation with $\epsilon=-1$, namely $(11,12,7,6,10,5,3,2,9,8,4,0,1)$. This permutation is excluded by a conic sign: the conic determinant on $x$ and labels $(0,1,2,4,5)$ is negative, while on their images it is positive. That determinant cannot vanish. A line through $x$ visits at most one outer oval and any line visits at most three. A smooth conic through $x$ and the five outer marks has all fourteen intersections on $I$, $O$ and the five outer ovals. It therefore misses $J$. In an affine ellipse chart its lift and the coherent lift differ by one common sign. The tangent to the ellipse at $x$ puts the five directions in one open half-plane, contrary to the directed cycle $(0,2,5)$. The conic sign is consequently fixed under the marked isotopy; equivalently, the sextuple is eligible under key~B of \cite[Table~13]{Williams} (inner point $x$, cycle $(0,2,5)$). Marks and signs on the actual curves are verified as in Section~\ref{sec:lower51}, with the cyclic order on $J$ fixed by six disjoint crossing arcs in a thin annulus (\file{abel53\_verify.py}).
+
+\subsection{From the charts to actual ordered points}
+
+The finite input gives the signed heights of the historical representatives. The arrays are in \file{tcurve\_class\_representatives.json}. For $(i,j)$ in increasing lexicographic order, $i,j\geq0$, $i+j\leq7$, use
+\[
+              F_t=\sum_{i,j}(-1)^{e_{ij}}t^{H_{ij}}X^iY^jZ^{7-i-j}
+                  \qquad (0<t\ll1).
+\]
+The 49 primitive lower triangles are verified by integer supporting inequalities. On the octahedral sphere it traces the segments joining the midpoints of the two sign-changing sides in every mixed triangle. On the four inputs this gives 31 circles and 32 complementary regions. Only the lifted $J$ is antipodally invariant. The positive region adjacent to it selects the common sheet, and the adjacency tree locates the nest and the thirteen outer ovals.
+
+We recall the localization argument in the accompanying 51-label proof. Use the signed map given by the weighted mean of the exponent triples, with weights proportional to the absolute monomial terms. On each absolute coordinate simplex it is a homeomorphism by strict convexity in log ratios, with matching restrictions on the faces. The support of any limiting weight vector lies in a single lower simplex. Indeed otherwise another mixture with the same barycenter and strictly smaller mean height contradicts the monomial product identity for the normalized weights. At a real zero, uniqueness of barycentric coordinates now localizes the image to the signed segments as $t$ tends to zero. Complex singular points are impossible for small $t$, by the equation and log derivatives and affine independence on a simplex.
+
+In disjoint thin annuli around the 31 polygonal circles the two boundary sides have opposite signs for small $t$. Each annulus therefore contains at least one circle. Harnack's inequality bounds the number on the double cover by 31, so each annulus contains just one, essential there. This identifies the components and their lifts.
+
+\subh{Locating the samples.}
+A mark in \file{abel53\_marks.json} is $(s_X,s_Y,s_Z,u,v,h,k)$, with leading coordinates
+\[
+       (s_X2^h t^{-u},\ s_Y2^k t^{-v},\ s_Z).
+\]
+The verifier shows exactly two minimizing terms of $H_{ij}-iu-jv$, on a primitive interior edge, with opposite signs and equal amplitudes. Vary one of the first two absolute coordinates by a factor $\exp(r)$ in which the endpoint exponents differ. On a fixed bounded $r$-interval, after common scaling, the equation converges in $C^1$ to a binomial with exactly one simple root at zero. The signed weighted-mean image converges uniformly to a monotone subsegment of that edge through its midpoint. Thus the actual zero has relative coordinate errors tending to zero.
+
+
+\subsection{Order and arithmetic}
+
+Choose pairwise disjoint small midpoint neighborhoods for the six distinct signed edges of the lifted $J$. The portion of each limiting edge in its neighborhood is a transverse arc to the polygonal circle. In local piecewise linear coordinates it runs from one side to the other. A sufficiently thin fixed annulus therefore admits a crossing arc in that neighborhood given by the preceding $r$-path, truncated to its two sides. To be explicit, take the last meeting with the starting boundary before the unique zero and the first meeting with the other boundary afterwards. The endpoints of the full $r$-path are on opposite sides, and its compact subarcs away from the midpoint stay away from the polygonal circle. The resulting six disjoint crossing arcs keep the order of their midpoint neighborhoods. Each meets the actual circle once. Cutting the annulus along those arcs proves that the actual marks have the indicated cyclic order up to reversal. This argument rules out any effect of possible backtracking within a thin annulus.
+
+\subh{Exact arithmetic.}
+In a degree-$d$ row the term for $(i,j)$ has weight $iu+jv$ and signed amplitude $s_X^is_Y^js_Z^{d-i-j}2^{ih+jk}$. The verifier computes the signed coefficient of maximum weight in each determinant. It uses both a subset recurrence on the occupied columns and an assignment dual followed by fraction-free elimination on the tight entries. Every required coefficient is nonzero. Therefore the sign is correct on the actual marked points for all sufficiently small $t$. Finitely many strict signs can be used simultaneously.
+
+\begin{theorem}\label{thm:53}
+The pairs $16402/6072$ (\tc{44}) and $6293/15680$ (\tc{43}) are not rigidly isotopic. Hence $\cess\ge53$.
+\end{theorem}
+
+%======================================================================
+\section{Lower bound 55: relative winding about the inner oval}\label{sec:lower55}
+%======================================================================
+\subsection{The angular order and the complex half}\label{sec:winding1}
+The scheme is $J\sqcup13\sqcup1\langle1\rangle$. Write $O$ for the nonempty oval, $I$ for its inner oval, $x$ for a point inside $I$, and $E_i$ for the outer ovals; let $\pi_x\colon C\to\CP^1$ be the projection from $x$ onto the complexified pencil of lines through $x$, whose real locus is the pencil $\mathcal P_x\cong\RP^1$ of real lines through $x$. Use coherent lifts as in Lemma~\ref{lem:protected}, the same sheet for $x$ and all ovals. By Lemma~\ref{lem:protected} every triple $(x,p_i,p_j)$ with $p_i\in E_i$, $p_j\in E_j$, $i\ne j$, is protected, including at tangencies, so $\chi_{ij}=\chi(x,p_i,p_j)$ is defined. The computation gives $\chi_{ij}>0$ for $i<j$. These inequalities put the directions in a single open semicircle in that order. They persist for arbitrary marks and centers and under any rigid isotopy by continued lifting over an interval. A simultaneous change of sheet reverses the order. This leaves just two choices, without a cyclic shift.
+
+Use an oriented angle $\theta$ on the lifted directions, increasing in that order. A fiber has coordinates $e(\theta)+zx$ for a unit circular choice in a complement of $\R x$, with $e(\theta+\pi)=-e(\theta)$. The lifted disk has the corresponding positive orientation, with $(\theta,z)$ positive. Larger $z$ means nearer $x$ on its side of the fiber. Orient $J$ as the boundary of this disk upstairs, counted twice. Its projection to $\mathcal P_x$ has degree $+1$.
+
+The complex curve $C$ has genus 15. Its quotient by conjugation has Euler characteristic $-14$ and sixteen boundary circles. Capping gives a sphere (for patchworks see also \cite[Thm.~5.5]{Parenti}). The curve therefore divides into two conjugate planar halves. Choose $C^+$ inducing the stated orientation on $J$.
+
+\subh{Verifying the other signs.}
+The quartic evaluation rows at any fifteen points on fifteen distinct components are independent. A nonzero quartic through them would have at least 30 intersections by even parity on every real circle, exceeding 28. Each signed deletion minor for sixteen points thus has constant sign as the points move. In the order $I,E_0,\ldots,E_{12},O,J$, the computation gives the cofactor signs
+\[
+                  -1,\qquad w_i=(-1)^i,\qquad -1,\qquad +1 .
+\]
+To see their orientation meaning take the septic form $F$ positive in the lifted exterior. For a quartic $\Phi$, the residue differential $\omega_\Phi=\Phi\,dX\big/\tfrac{\partial F}{\partial Y}=-\Phi\,dY\big/\tfrac{\partial F}{\partial X}$ is holomorphic by the degree condition $4=7-3$. Equivalently it is the residue of $\Phi$ times the homogeneous area form divided by $F$. Stokes gives zero total integral on $\partial C^+$. Each integral is a quartic row integrated against a positive density with the sign for $F$ positive on the left, as seen using tangent $(F_Y,-F_X)$. This rule descends through the antipodes, with the lifted $J$ integral divided by two. Multilinearity shows that the unsigned integrated rows have minors of exactly the pointwise signs. Their relation therefore has the displayed signs. Thus $O$ is counterclockwise and $I$ clockwise, with degrees $+2,-2$. On $E_i$ the upper (larger $z$) arc has angular sign $w_i$.
+
+
+
+\subsection{Cutting the complex half}\label{sec:winding2}
+Over each real line of $\mathcal P_x$, $I,O,J$ require at least five real intersections counted with multiplicity. The image $\pi_x(E_i)$ of each outer oval is a proper interval. Each image is connected. Distinct images cannot meet, since even at tangencies a line would then meet each of the two outer ovals twice in addition to the five forced intersections. As the other images are nonempty, no individual image is the whole pencil circle. It has exactly two ordinary turning points, at the endpoints. An interior turning point would give four roots somewhere or leave a gap, and an order-three contact alone would exceed the available two. The intervals are disjoint even modulo $\pi$ and have the coherent order of Section~\ref{sec:winding1}.
+
+In each gap from the right turning point of $E_i$ to the left turning point of $E_{i+1}$ (indices cyclic modulo 13, directions modulo $\pi$) draw a section $D_i$ of $\pi_x$ on the closed half. Select one point per fiber by the following rules.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item For a nonreal pair use its unique point in $C^+$.
+\item For seven simple real roots take the unique point of the wrong angular sign. This is a positive derivative on $I$ or a negative one on $O,J$. Uniqueness follows from the signed degrees and the two excess intersections.
+\item At a multiple root use that root, including the two outer endpoints.
+\end{itemize}
+Only one multiple root is possible. A turning point consumes the excess pair, as does a flex of order three. The remaining simple roots have the usual signs by the signed degrees. No nonreal ramification can occur above a real direction since conjugation would then use four extra points. These observations also prove continuity at every multiple root. The selected point cannot limit to a simple root of usual sign. The graphs are embedded, disjoint, and vary continuously during an isotopy.
+
+Push the portions touching $I,O,J$ slightly into the interior by applying an inward collar embedding of the whole half, supported near those three circles. This leaves the outer endpoints fixed. One obtains proper arcs canonical up to isotopy. At regular real arcs the sign of the imaginary part of the projected coordinate just inside the half equals the sign of the real angular derivative. The nonreal seam separates opposite signs. At a boundary turning point the local projection is $\theta_* \pm s^2$, so the two quadrants in the half have opposite signs. Pushing a wrong real arc inward assigns its thin boundary collar to the usual side and leaves the opposite side across the cut. Thus the negative arcs of the outer ovals join consecutively along cut copies, and the positive ones do the same.
+
+Each resulting piece must touch a cut. There is one outer chain of each sign. Planarity now gives a negative annulus $\mathcal Q$ with $I$ and the negative chain as boundaries, and a positive pair of pants with $O,J$ and the other chain. The description holds through a flex by continuation. In a thin rectangle around each pushed arc all sufficiently close arcs connect the same two ends and are isotopic there. Such rectangles exist by the local analytic models, including $s^3$ at a flex. This argument also gives continuous local transport of paths in $\mathcal Q$.
+
+
+
+\subsection{A quartic and an outer phase}\label{sec:winding3}
+Choose marks $p_i\in E_i$. Among quartics through these thirteen points normalize the value at one point $b\in O$ to $-1$. The resulting affine pencil has direction nonzero on all of $J$ by the fifteen-row test. For each point of $J$ there is a unique parameter giving zero there. Take the endpoint of this compact range giving $\Psi\ge0$ on $J$. This $\Psi$ touches $J$ just once at a point $y$ with order exactly two. All its other intersections are real, two per $E_i$ counted with multiplicity, by parity and B\'ezout. In particular $\Psi<0$ on $O$, and the cofactor signs at the thirteen marks and $y$ give $\Psi>0$ on $I$. The construction varies continuously.
+
+Every line from $x$ avoiding $y$ has alternating quartic signs on $I,O,J,O,I$ in order, using first exits and last entrances. This forces four simple real roots and $\Psi(x)>0$. Rescale to $\Psi(x)=1$. On the exceptional line all four roots remain real by continuity. A multiple root at a smooth point is impossible since a real critical point locally modeled by $\pm s^m$, $m\ge2$, loses real preimages on at least one side. Any real singular point must be $y$, by varying $x$ in the open inner disk. At singular $y$ the two middle roots coincide and the two annular roots stay simple. Indeed the two annular sign changes still hold and $y$ already costs at least two.
+
+Write $z_1\le z_2\le z_3\le z_4$ for the ordered roots. Over an outer interval the coherent oval lies between $J$ and the coherent $O$ root. In fact $J$ is met once, and the arc from the chosen $x$ lift to the coherent outer lift cannot cross $J$ once. Thus all outer contacts are on $z_3$, even when $J$ itself is the other middle root. In this strip $\Psi<0$ above $z_3$ and $\Psi>0$ below.
+
+Choose a line $L$ from $x$ through the interior of $E_6$, using the same letter for a real linear equation. All its intersections are real and simple. In the open half,
+\[
+ \Lambda=\Psi/L^4
+\]
+has neither zero nor pole. On a nonreal portion of a gap seam it has a preferred argument
+\[
+ \Xi=\sum_{r=1}^{4}\arg(z-z_r)-2\pi\,\sgn(\operatorname{Im} z).
+\]
+Use principal arguments of the common imaginary sign. The denominator is positive there in the given fiber coordinates. Replacing $(e,z)$ by $(-e,-z)$ leaves $\Xi$ unchanged. At a real ordinary turning point disjoint from $\Psi$, the limiting phase is
+\[
+                         \Xi=\pi \tau(\kappa-2),
+\]
+where $\kappa$ counts roots above the turning point and $\tau$ is the sign of $dz$ in the oriented boundary tangent. This follows from the local square model with the upper half of the parameter chosen on $C^+$.
+
+
+
+\subsection{Transport across gaps and choice of path}\label{sec:winding4}
+The seam lift $\Xi$ gives compatible values on opposite ends of every gap. Here are details, since a wrong real arc cannot simply be ignored.
+
+Start at generic $x$. In a gap, all $J$ roots are between the two middle quartic strands, all $O$ roots in the two adjacent strips, and all $I$ roots in the extreme strips. This follows by continuation of each lifted component from a fully real marked fiber. Only $J$ can touch a strip boundary. A smooth such contact is unramified in projection by tangency to the quartic. At a singular contact the middle strands meet at $y$. Their slopes are bounded near it. Indeed the multiplicity is two and the fiber is not a tangent by the two other forced roots, so the tangent cone has no vertical direction. The trapped $J$ branch is unramified too. At a smooth contact it is extremal in its fiber, and at a singular one it is the only $J$ point.
+
+In each strip the corresponding lifted real circle is embedded and essential of absolute angular degree one. The signs along a transverse fiber alternate by separation in the cylinder. Extremal roots have the usual sign. Thus the $J$ contact is never a wrong root. During a wrong real arc we have three points in one strip, the middle one wrong. Its two turning points must join opposite neighbors. Otherwise the same two strands would form a closed circle of degree zero. Consequently the vertical tangent signs $\tau$ agree at the two ends. The count $\kappa$ stays fixed along this arc since there is no quartic zero there. The two limiting values of $\Xi$ agree, and we extend by this constant. Small pushes transport the lift since the displaced portions are zero-free. At an isolated order-three flex the upper nonreal root in the local cubic model approaches from the same imaginary side on both sides of the flex. Equivalently take generic centers arbitrarily close and use paths near the outer turning points, which are always ordinary.
+
+\subh{The residue.}
+Start at the coherent $I$ point above a ray through the interior of $E_0$ and end at a nonreal point just after its right turning point on $D_0$. Join them through the interior of $\mathcal Q$. With initial argument zero put
+\[
+                 N=\frac{\Delta\arg \Lambda-\Xi_{\rm end}}{2\pi}
+                       \quad\bmod 4,
+\]
+where $\Xi_{\rm end}$ is the value of $\Xi$ at the endpoint.
+This is an integer modulo four. A parallel copy of $I$ in the boundary orientation has winding four. There are two poles of order four, each giving $+4\pi$ by an upper semicircle from left to right in an oriented boundary coordinate. There are no zeros on $I$. This generator accounts for every change of path in $\mathcal Q$.
+
+The endpoint may slide along the cut by the preceding lift. For continuation in parameters keep it near the outer turning point and nonreal. Interior paths transport locally by Section~\ref{sec:winding2}. All phases vary continuously there, including through singular auxiliary quartics. The resulting discrete residue is locally constant. The centers, marks, initial rays and choices of $L$ within the interval of $E_6$ vary in connected sets. Thus no such choices remain part of the invariant.
+
+
+
+\subsection{Comparing endpoints and reversing the order}\label{sec:winding5}
+Write $N_i$ for the same measurement ending on $D_i$, starting as before. At the right and left turning points of $E_i$ we have $\tau=-w_i,+w_i$ respectively, by following the oriented upper branch. Put $b_R,b_L$ equal to one when the indicated turning point lies above $z_3$ and zero otherwise. Then $\kappa=2-b_R$ and $\kappa=2-b_L$ there, respectively. We can avoid equality by a generic choice of $x$, since there are only finitely many intersections for fixed marks.
+
+Traverse the negative arc of $E_i$ from right to left, pushing it into the complex half. If $m$ quartic zeros counted with multiplicities lie on this arc, its corrected change in turns is
+\[
+ t_i=\frac{-m+w_i(b_R+b_L)}2+2\cdot\mathbf 1_{\{i=6\}}
+     =-\mathbf 1_{\{i\text{ odd}\}}+2\cdot\mathbf 1_{\{i=6\}}.
+\]
+Here $\mathbf 1_{\{\cdot\}}$ denotes the indicator. Each zero contributes $-\pi$, and the single line intersection when $i=6$ gives $4\pi$. The turning-point terms are the initial $\Xi$ minus the final $\Xi$. For the second equality, if both zeros are on top, the lower branch stays below $z_3$ and both turning points are below. If both are on the lower branch the turning points are above. If split, the two turning points have opposite signs. The negative arc is upper exactly at odd $i$. This proves the formula, including double contacts by multiplicity. The sum of the thirteen $t_i$ is $-4$, as required by the inner winding.
+
+It follows that
+\[
+             N_{i-1}=N_i+t_i,\qquad N_i=N-\sum_{j=1}^{i}t_j
+             \pmod4 .
+\]
+Near each outer turning point the short connector contributes arbitrarily little to the uncorrected phase when $\Lambda$ is regular there. Elsewhere the transport of Section~\ref{sec:winding4} applies. The identities persist under return to nongeneric centers by measuring at nonreal endpoints.
+
+\subh{Reversal.}
+In reversed order the initial point on $I$ moves to the coherent ray through $E_{12}$. Moving there crosses one pole of order four, changing the residue by two modulo four. In detail, the coherent lifted $I$ has absolute angular degree one, with exactly one inverse image over every coherent outer direction. The arc between the two chosen rays in the shorter sector cannot exit through either endpoint ray and meets the $E_6$ ray just once. It may have other angular turns, which cause no phase change. The new right turning point is the old left turning point of $E_{12}$, whose residue is $N$ modulo four by the displayed sum.
+
+To restore positive angular orientation, reverse the base orientation and use the conjugate half. The negative chain is carried to the new negative chain. Conjugation negates both the increment and the lifted endpoint phase. Hence
+\[
+              N^{\rm rev}=-N-2\pmod 4.
+\]
+This gives the three distinct orbits $\{0,2\},\{1\},\{3\}$. In particular, there is no need to distinguish a septic from a change of projective frame in order to apply this test.
+
+
+
+\subsection{Evaluating with a secant quartic}\label{sec:winding6}
+The exact data use a quartic $\Psi_0$ through the same thirteen marks and an additional mark $m$ on $J$. We now justify replacing $\Psi$ by $\Psi_0$ in a measurement at a nonreal point near a turning point. We use the signs of Section~\ref{sec:winding3} throughout.
+
+Let $G$ be the quartic through the thirteen marks and $b\in O$. Normalize $G,\Psi_0$ positive on $I$. They miss $J$ and $O$ respectively, with $G>0$ on $J$ and $\Psi_0<0$ on $O$ by the cofactors. On the spherical lift of $J$ the computation gives points $a,m,c,-a$ in that order, and proves
+\[
+      \Psi_0(ua+vc)>0,\quad G(ua+vc)>0
+      \qquad (u,v\ge0,\ u+v>0).
+\]
+The arc from $a$ to $c$ contains both zeros of $\Psi_0$ on $J$, by the end signs and the marked zero. Replace this arc by its chord. The resulting projective loop is still noncontractible by its lifted endpoints. It stays outside $O$ since $\Psi_0$ is strictly positive on the loop. It meets every line.
+
+For $\Psi_0+tG$ take $0\le t\le\max_J(-\Psi_0/G)$. Every member has a zero on $J$ and therefore all intersections with $C$ are real by parity. Its signs on $I,O$ stay fixed. Using the modified loop in place of $J$ forces the four simple real roots just as before. The terminal member is $\Psi$ up to positive scale. Transport the argument measurement along this segment with the endpoint on a fixed nonreal seam just before the left turning point of the desired $E_n$. The formula for $\Xi$ is continuous there. Thus the residue is unchanged. No extension of $\Xi$ across wrong real arcs is required for the secants.
+
+Both intersections on $E_n$ stay on $z_3$ by continuity. Their multiset varies continuously even at a double zero, and ranks cannot change because all quartic roots stay simple on real lines. At the extremum $z_2$ lies below all of the coherent $E_n$ except possibly at the level of $J$, which is strictly lower. This ordering persists since no $E_n$ intersection can be on $z_2$. The same reasoning bounds $E_n$ below $z_4$. Thus the strip sign rule on $E_n$ still applies.
+
+\subh{Stopping on a negative arc.}
+In each sample $n$ is odd. The path of Section~\ref{sec:winding7} ends on the upper (negative) arc of $E_n$ where $\Psi_0<0$, hence above $z_3$. Continue leftward to its left turning point and then to the nonreal endpoint. The completion contributes exactly $-\pi$ after subtracting $\Xi$, modulo $8\pi$. Indeed an upper left turning point has $\Xi=+\pi$ and no intervening zero. A lower left turning point has $\Xi=0$ and one intervening zero. Two intervening upper zeros would force both turning points below and an even number of crossings to the endpoint, which lies above. A generic perturbation of the center avoids contacts at the turning point while preserving all strict tests. This proves the claimed correction without ever evaluating an argument at zero.
+
+
+
+\subsection{Exact paths on the six primitive families}\label{sec:winding7}
+For each of the six \tc{46} groups use the coefficients $(-1)^{\epsilon_{ij}}R^{-1009h_{ij}}$ of $X^iY^jZ^{7-i-j}$, where $R\to+\infty$ and the heights $h_{ij}$ and phases $\epsilon_{ij}$ are the \file{heights} and \file{phase} arrays of the group's representative in \file{input/tcurve\_class\_representatives.json}, in increasing lexicographic order of $(i,j)$; in the notation of Lemma~\ref{lem:gap}, $t=R^{-1009}$. Strict supporting inequalities and determinants of absolute value one on all 49 triangles are verified. Primitive patchworking gives a smooth septic and the signed chart. Equivalently, the local models at a vertex, edge and triangle have one, two and three dominant monomials with affinely independent exponents. They cannot have a torus singularity by logarithmic differentiation, and the boundary faces give the same test in smaller dimension. The signed binomial segments glue by the nonsingular three-term models. The chart records sign regions and the coherently lifted circles by adjacency on the sphere. The supporting inequalities, exterior region and nested region are all recomputed.
+
+To put marks on actual curves, take an interior log point on an edge dual to a sign-changing pair, with signed amplitudes satisfying its binomial. The transverse derivative is nonzero, so one gets an actual real point with these leading terms. Along any compact subsegment in the open dual edge the same implicit description is uniform. The chart edges and the formula for every mark are verified by \file{q47\_annulus.py}. The center is in the strict domain of the signed $(2,2)$ monomial incident to the inner edge, where $F$ is positive. This domain is convex in logarithmic coordinates. Its interior joins the positive side near that edge through a region of strict dominance, proving placement inside $I$.
+
+In the chart $Z=1$, write $(V,W)=(X,Y)$ for $d=0$ and $(Y,X)$ for $d=1$. The center is $(\sigma R^\alpha,sR^\beta)$ with signs $\sigma,s$. At the chosen log point $(u,T)$ in these coordinates, the two dominant terms of $F$ have exponents $(2,1),(2,2)$ and signs $-s,+1$. All other terms are strictly smaller. Let $f<0$ be the largest exponent relative to the maximum among terms of $V$-degree different from two, with the maximum taken over the full support. The exact inequalities are
+\[
+             \alpha>u,\qquad \beta>T,\qquad
+             \alpha+T+f<u+\beta .
+\]
+Set $\delta=(-1)^{d+1}s\sigma$. Use the path
+\[
+      V=\sigma R^u\exp(i\delta t),\qquad
+      W=sR^T(1+o(1)),\qquad 0\le t\le\pi .
+\]
+To justify the factor $1+o(1)$: after division by the common $V^2$ and rescaling $W$, the limiting simple root gives a holomorphic branch on a fixed annulus about $|V/R^u|=1$. Its $V$-dependent error is $O(R^f)$, also in first derivative on a smaller annulus, since the other terms of degree two are independent of $V$ after division. Conjugation and the two real endpoints give $\operatorname{Im} W=O(R^{T+f}\sin t)$ uniformly.
+
+
+
+\subsection{Phase computation}\label{sec:winding8}
+At the $I$ endpoint the derivative $F_W$ has sign $s$. The clockwise tangent therefore has $V$-sign $(-1)^{d+1}s$, giving exactly the inward imaginary direction in $C^+$ for our $\delta$. If $p$ denotes the running point, expansion of the determinant gives
+\[
+ \sgn\det(x,\operatorname{Re}p,\operatorname{Im}p)
+        =(-1)^d s\,\sgn(\operatorname{Im}V)=-1,\qquad 0<t<\pi .
+\]
+Indeed the main term has size comparable to $R^{u+\beta}\sin t$ and the other term is $O(R^{\alpha+T+f}\sin t)$. The same strict estimates on division by $\sin t$ give transverse ends. Thus this is a path in the negative region, disjoint from the seam and from sufficiently small pushes. Its real endpoints lie on $I$ and the negative arc of $E_n$, with $n$ as in the table below, by the two signs of $V$ on the chart edge.
+
+The interpolated $\Psi_0$ has a unique dominant monomial $XY$ along the path. Its argument increment is exactly $\delta\pi$ for large $R$, by the dominant monomial and the real endpoint signs. In particular it changes from positive to negative. The line $L=\det(x,p_6,\,\cdot\,)$ can be perturbed within the interval if necessary. Let $a$ be 1 when $L$ is positive at the $I$ endpoint and 0 otherwise. Let $b$ be 1 if its signs at the endpoints differ and 0 otherwise. The $I$ endpoint lies strictly between the extreme rays by its signs $\chi$. Approaching it along $I$ from the reference ray crosses $a$ poles. The half-circle contributes $-4b\pi$ from $L^{-4}$ modulo $8\pi$. At the outer end the sign is positive exactly when $n>6$, so $a+b\equiv\mathbf 1_{\{n>6\}}\pmod2$. Completing to the left turning point and applying Section~\ref{sec:winding5} gives
+\[
+ N=\frac{\delta-4(a+b)-1}{2}+\sum_{j=1}^{n-1}t_j
+     \equiv\frac{\delta-1}{2}-\fl{n/2}\pmod4.
+\]
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{rcrrrrcccc}
+\hline Group & Seed & $d$ & $u$ & $T$ & $n$ & $\delta$ & $a$ & $b$ & $N$\\\hline
+1650 & 0 &0&$-1149453$&$-1678976$&3&$-1$&0&0&2\\
+808 & 0 &0&$-1214029$&$-1808128$&3&$+1$&0&0&3\\
+32 & 0 &1&12915&$-64576$&3&$+1$&0&0&3\\
+8 & 2,4,6 &0&$-1214029$&$-1808128$&7&$+1$&0&1&1\\
+4 & 0 &0&$-426202$&$-193728$&9&$-1$&1&0&3\\
+1 & 1 &0&12915&$-64576$&5&$-1$&1&1&1\\\hline
+\end{tabular}
+\end{center}
+In the Seed column, $0$ means the stored marks; a nonzero seed $s$ regenerates the marks in the same component order with Python's \texttt{Random}$(s)$. The entry $2,4,6$ records three separate choices of marks on the same representative, all giving the same label. The seed changes only the marks; the polynomial, signed heights and triangulation are fixed.
+
+Run \file{python q47\_annulus.py} with assertions enabled. For each determinant the code maximizes the sum of the entry exponents and takes the exact determinant on the tight entries of an assignment dual. A nonzero answer determines the leading sign. The chord verifications expand its five binary coefficients by multilinearity. The bridge subroutine uses the opposite common sign, negative on $I$. The output \file{q47\_annulus.json} gives the data for each row. The included \file{q47\_subset\_check.py} repeats the determinant verifications by subset expansion. Run \file{q47\_vectors.py} to obtain 55 integer vectors. The minimum height gap is 63. By the estimate on page 10 of the bundled lower-51 proof, the entire interval $0<R^{-1009}\le1/2$ is nonsingular. The vectors use $R^{-1009}=1/2$ with an overall power of two clearing denominators.
+
+\begin{theorem}\label{thm:55}
+The groups $\{1650\}$, $\{808,32,4\}$, $\{8,1\}$ of \tc{46} have unordered labels $\{0,2\}$, $\{3\}$, $\{1\}$, so lie in at least three chambers. Theorem~\ref{thm:53} gives $52$ pairwise distinct chambers represented outside \tc{46}; hence $\cess\ge52+3=55$.
+\end{theorem}
+ 
+%======================================================================
+\section{Conclusion of the proof}\label{sec:final}
+%======================================================================
+ 
+By Corollary~\ref{cor:upper} and Section~\ref{sec:coverage}, $\NT=\cess\le55$; by Theorems~\ref{thm:51}, \ref{thm:53} and \ref{thm:55}, $\cess\ge55$. This proves the Main Theorem. \qed
+ 
+ 
+\appendix
+\section{The 55 representatives}\label{app:reps}
+Orbit indices are zero-based; the signature is the numeric part of the historical tc label; the size counts essential orbits in the class. The sizes sum to $24{,}907$.
+ 
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{rrrr@{\qquad}rrrr@{\qquad}rrrr}
+\toprule
+ID & Sig. & Orbit & Size & ID & Sig. & Orbit & Size & ID & Sig. & Orbit & Size\\\midrule
+1&0&0&2839&20&23&18797&21&38&4&23260&1\\
+2&0&18169&279&21&24&21815&101&39&40&10256&83\\
+3&0&18170&3&22&25&18359&19&40&41&17461&32\\
+4&0&18429&2&23&26&18519&39&41&42&18158&6026\\
+5&1&18788&1&24&27&23552&1&42&42&18113&248\\
+6&10&24029&1&25&28&18779&19&43&45&24860&531\\
+7&11&15767&136&26&29&21053&139&44&46&261&1650\\
+8&12&21774&174&27&3&24166&1&45&46&5842&9\\
+9&13&23798&1&28&30&22593&67&46&46&5907&844\\
+10&14&18381&5&29&31&18406&2&47&5&15769&16\\
+11&15&23407&337&30&32&2130&528&48&6&1922&32\\
+12&16&18395&23&31&33&2136&528&49&7&1924&32\\
+13&17&18393&4&32&34&17445&32&50&8&18122&16\\
+14&18&23279&370&33&35&18121&136&51&9&22591&32\\
+15&19&21588&173&34&36&6070&32&52&44&16402&902\\
+16&2&24020&1&35&37&6287&1024&53&44&6072&40\\
+17&20&23793&1&36&38&10294&4704&54&43&6293&1568\\
+18&21&18383&5&37&39&17887&54&55&43&15680&987\\
+19&22&18360&56&&&&&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+\needspace{20\baselineskip}
+\section{Computations}\label{app:comp}
+The finite data and the verifiers are in the repository \cite{repo}. Run \file{python sept55.py} using Python~3.11 or later with assertions enabled. This verifies the original census, the reduction and extended census, the numerical inputs for the three deformations, the lower-bound computations, and the final partition into $55$ classes. The source bundle contains the supplementary face-walk verifier for the second merger. Run it from the root of the repository using the same Python version.
+\begin{center}\small
+\begin{tabular}{p{0.3\textwidth}p{0.62\textwidth}}
+\toprule
+Step & Files\\\midrule
+Census, connection graph, excursions & \file{tcurve\_connections.json}, \file{tcurve\_excursions.json}\\
+Midpoint walls for move (I) & \file{audit\_stage1e\_midpoint\_walls.py}\\
+Coverage $\NT=\cess$ & \file{local\_reductions.json}, \file{tcurve\_connections\_all.json}\\
+First merger & \file{q49outer.py}, \file{q49strip.py}, \file{q49surgery.py}, \file{q51count.py}\\
+Second merger & \file{q50rows.py}, \file{q50net.py}, \file{q50count.py}, \file{q50vectors.py}, \file{audit\_short\_second\_merger\_faces.py}\\
+Third merger & \file{q51p\_verify.py}, \file{q51a\_audit.py}, \file{q51net.py}, \file{q51d\_surgery.py}, \file{q51p\_faces.py}\\
+Lower 51 & \file{dec13\_lower51.py}\\
+Lower 53 & \file{abel53\_verify.py}, \file{d14other\_abel\_audit.py}\\
+Lower 55 & \file{q47\_annulus.py}, \file{q47\_subset\_check.py}, \file{q47\_vectors.py}\\
+Final quotient and atlas & \file{q51count.py}, \file{cess55\_atlas.json}\\
+Driver & \file{sept55.py}\\\bottomrule
+\end{tabular}
+\end{center}
+ 
+{\small
+\begin{thebibliography}{99}
+\bibitem{AB} L.~Ahlfors and L.~Bers, \emph{Riemann's mapping theorem for variable metrics}, Ann.\ of Math.\ (2) \textbf{72} (1960), 385--404.
+\bibitem{BBR} B.~Bertrand, E.~Brugall\'e and A.~Renaudineau, \emph{Haas' theorem revisited}, \'Epijournal G\'eom.\ Alg\'ebrique \textbf{1} (2017), \href{https://doi.org/10.46298/epiga.2017.volume1.2030}{doi:10.46298/epiga.2017.volume1.2030}; arXiv:1609.01979.
+\bibitem{BB} B.~Bertrand and E.~Brugall\'e, \emph{A Viro theorem without convexity hypothesis for trigonal curves}, Int.\ Math.\ Res.\ Not.\ \textbf{2006}, Art.~ID 87604; arXiv:math/0602198.
+\bibitem{Degtyarev} A.~Degtyarev, \emph{Topology of Algebraic Curves: An Approach via Dessins d'Enfants}, de Gruyter Stud.\ Math.\ \textbf{44}, de Gruyter, 2012.
+\bibitem{DIK} A.~Degtyarev, I.~Itenberg and V.~Kharlamov, \emph{On deformation types of real elliptic surfaces}, Amer.\ J.\ Math.\ \textbf{130} (2008), 1561--1627; arXiv:math/0610063.
+\bibitem{EG} A.~Eremenko and A.~Gabrielov, \emph{Rational functions with real critical points and the B.\ and M.\ Shapiro conjecture in real enumerative geometry}, Ann.\ of Math.\ (2) \textbf{155} (2002), 105--129.
+\bibitem{Fiedler} T.~Fiedler, \emph{Pencils of lines and the topology of real algebraic curves}, Math.\ USSR Izv.\ \textbf{21} (1983), 161--170.
+\bibitem{GJKetal} Z.~Geiselmann, M.~Joswig, L.~Kastner, K.~Mundinger, S.~Pokutta, C.~Spiegel, M.~Wack and M.~Zimmer, \emph{Limits of combinatorial patchworking}, arXiv:2602.06888, 2026.
+\bibitem{GKZ} I.~M.~Gel'fand, M.~M.~Kapranov and A.~V.~Zelevinsky, \emph{Discriminants, Resultants, and Multidimensional Determinants}, Birkh\"auser, 1994.
+\bibitem{NSV} S.~Natanzon, B.~Shapiro and A.~Vainshtein, \emph{Topological classification of generic real rational functions}, J.\ Knot Theory Ramifications \textbf{11} (2002), no.~7, 1063--1075.
+\bibitem{Orevkov} S.~Yu.~Orevkov, \emph{Riemann existence theorem and construction of real algebraic curves}, Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) \textbf{12} (2003), 517--531.
+\bibitem{OrevkovM} S.~Yu.~Orevkov, \emph{Complex orientations of $M$-curves of degree $7$}, \href{https://www.math.univ-toulouse.fr/~orevkov/c7.pdf}{author's manuscript}.
+\bibitem{Parenti} P.~Parenti, \emph{Symmetric orientations of dividing T-curves}, Geom.\ Dedicata \textbf{101} (2003), 129--151.
+\bibitem{Sutherland} A.~Sutherland, \emph{18.783 Elliptic Curves}, MIT lecture notes, Lecture 23, Theorem 23.17.
+\bibitem{Viro} O.~Viro, \emph{Patchworking real algebraic varieties}, arXiv:math/0611382.
+\bibitem{Williams} B.~Williams, \emph{Degree $7$ complex schemes}, preprint, 2026.
+\bibitem{repo} B.~Williams, \emph{55MaximalTChambers}, GitHub repository, \url{https://github.com/Degree7ComplexSchemes/55MaximalTChambers}.
+\end{thebibliography}
+}
+ 
+\enlargethispage{3\baselineskip}
+\vspace{0.8em}
+\begin{center}
+\textsc{Code and data}\\[0.5em]
+\url{https://github.com/Degree7ComplexSchemes/55MaximalTChambers}
+\end{center}
+
+\end{document}
